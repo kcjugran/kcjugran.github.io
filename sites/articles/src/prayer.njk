@@ -8,7 +8,7 @@ description: A free guided Ho'oponopono prayer session, every Saturday on Zoom. 
    through live. Change any wording you like — the class time itself is set in the console, not here. #}
 
 <section class="section-intro section-intro--tight">
-  <span class="video-card-tag">Free · Every Saturday · 45–60 min</span>
+  <span class="video-card-tag">Free · Every Saturday · In English · 45–60 min</span>
   <h1>Ho'oponopono, together.</h1>
   <p>A live session for clearing the hurt you are still carrying — one memory, one person, one regret at a time.</p>
 </section>
@@ -22,6 +22,13 @@ description: A free guided Ho'oponopono prayer session, every Saturday on Zoom. 
         else to fix it. Four lines — <em>I'm sorry. Please forgive me. Thank you. I love you.</em> — worked
         through properly, one hurt at a time. I teach it, then we do it together. Bring a quiet room,
         headphones, and a pen and notebook — you will be writing during the session. Nothing to buy.
+      </p>
+      {# The class is taught in English even though a lot of his audience is Hindi-speaking
+         (Karan, 2026-09-26) — flagged here, before the form, so nobody signs up for a session
+         they cannot follow. #}
+      <p class="prayer-lede prayer-lede--flag">
+        <strong>The whole session is run in English.</strong> The teaching, the affirmations and the
+        prayer are all in English, so come along only if you follow it comfortably.
       </p>
 
       <form id="prayer-form" novalidate>
@@ -38,6 +45,21 @@ description: A free guided Ho'oponopono prayer session, every Saturday on Zoom. 
         {# Honeypot: hidden from people, filled in by form-stuffing bots. #}
         <div class="prayer-hp" aria-hidden="true">
           <label>Website<input type="text" name="website" tabindex="-1" autocomplete="off"></label>
+        </div>
+
+        {# Recording consent (Karan, 2026-09-26). Deliberately TWO-TIER, because the two
+           cases are genuinely different: listening in is anonymous, volunteering for the
+           live demo is not. It sits directly above the button so it is read before anyone
+           hands over their address, which is the only placement where consent means
+           anything. #}
+        <div class="prayer-consent">
+          <p><strong>The session is recorded.</strong> If you come to listen, you stay off camera.
+            You will not be seen or heard in the recording, and nothing of yours is used anywhere.</p>
+          <p>There is one part where someone brings a real problem and I work through it with them
+            live, face to face. <strong>If you volunteer for that, you are on camera — and by taking
+            part you consent to being recorded and to that footage being used publicly, including
+            online, on social media and in my marketing.</strong> If you would rather not be, just
+            listen in. That part is always a choice.</p>
         </div>
 
         <button type="submit" class="hero-cta hero-cta--primary prayer-submit" id="prayer-submit">
@@ -100,7 +122,7 @@ description: A free guided Ho'oponopono prayer session, every Saturday on Zoom. 
       <li><strong>The prayer itself</strong> — the four lines, done together, on something real of your own.</li>
       <li><strong>One person, worked through live</strong> — someone brings a problem they're carrying and I
         take them through it end to end, so you see how it is actually done. It might be you, if you want it
-        to be.</li>
+        to be. <strong>That part is on camera and recorded</strong> — see the note by the sign-up button.</li>
     </ul>
   </aside>
 </div>

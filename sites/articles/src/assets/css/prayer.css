@@ -38,6 +38,16 @@
 
 .prayer-lede em { color: var(--sage); font-style: italic; }
 
+/* The "this is in English" flag. Deliberately NOT boxed: the consent notice
+   lower down is already a box, and two boxes above one button reads as clutter.
+   Bold carries it instead, which is what was asked for. */
+.prayer-lede--flag {
+  margin-top: -1rem;
+  font-size: 0.95rem;
+}
+
+.prayer-lede--flag strong { color: var(--ink); font-weight: 700; }
+
 .prayer-field { display: block; margin-bottom: 1rem; }
 
 .prayer-field > span {
@@ -147,6 +157,32 @@
   line-height: 1.6;
   max-width: 46ch;
 }
+
+/* Recording consent, above the sign-up button. He asked for it in bold and
+   readable — so this is NOT .prayer-small: it sits at body size, because a
+   consent notice nobody can read is not a consent notice. The sage left rule
+   matches .prayer-details rather than .prayer-error on purpose: this is an
+   honest heads-up, not a warning. */
+.prayer-consent {
+  margin: 1.5rem 0 0.5rem;
+  padding: 1rem 1.15rem;
+  background: var(--cream);
+  border: 1px solid var(--sand);
+  border-left: 4px solid var(--sage);
+  border-radius: 10px;
+}
+
+.prayer-consent p {
+  margin: 0;
+  max-width: 48ch;
+  font-size: 0.93rem;
+  line-height: 1.6;
+  color: var(--charcoal);
+}
+
+.prayer-consent p + p { margin-top: 0.7rem; }
+
+.prayer-consent strong { color: var(--ink); font-weight: 700; }
 
 .prayer-aside { margin-top: 0; }
 
