@@ -255,6 +255,28 @@ section {
   .nav-links { display: flex; }
 }
 
+/* Free class — the one free way in, so it stays visible even where the nav links hide */
+
+.nav-free,
+.btn-free {
+  color: var(--clay);
+  background: transparent;
+  border: 1.5px solid var(--clay);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .nav-free:hover,
+  .btn-free:hover {
+    color: var(--cream);
+    background: var(--clay);
+    transform: translateY(-2px);
+  }
+}
+
+@media (max-width: 759px) {
+  .nav-free { font-size: 0.78rem; padding: 0.5rem 0.9rem; }
+}
+
 /* Minimal nav — apply.html / seminar.html (no exits, momentum) */
 
 .minimal-nav {
