@@ -32,10 +32,15 @@
     { value: "holistic-coaching", label: "Full holistic coaching" },
     { value: "clarity-in-life", label: "Clarity in life" }
   ];
+  // Not every client trains: some come only for Ho'oponopono or holistic
+  // lifestyle coaching. This value lands in the sheet's "Days/Week" column
+  // as plain text, so it is written to read well there.
+  var NO_TRAINING = "no-training";
   var DAYS_OPTIONS = [
     { value: "3", label: "3 days" },
     { value: "4", label: "4 days" },
-    { value: "5", label: "5 days" }
+    { value: "5", label: "5 days" },
+    { value: NO_TRAINING, label: "I’m not looking for training", note: "I’m here for Ho’oponopono or lifestyle coaching" }
   ];
   var BUDGET_OPTIONS = [
     { value: "30000", label: "₹30,000+" },
@@ -133,7 +138,9 @@
     options.forEach(function (opt) {
       var input = el("input", { type: "radio", name: name, value: opt.value });
       if (checkedValue === opt.value) input.setAttribute("checked", "checked");
-      wrap.appendChild(el("label", { class: "pt-app__option" }, [input, el("span", { text: opt.label })]));
+      var text = el("span", { text: opt.label });
+      if (opt.note) text.appendChild(el("small", { class: "pt-app__option-note", text: opt.note }));
+      wrap.appendChild(el("label", { class: "pt-app__option" }, [input, text]));
     });
     return wrap;
   }
@@ -162,6 +169,11 @@
     var n = form.querySelector('input[name="' + name + '"]:checked');
     return n ? n.value : "";
   }
+  function inOptions(options, value) {
+    return options.some(function (o) { return o.value === value; });
+  }
+  // Steps may give a heading/hint as a function of the answers so far.
+  function resolve(x) { return typeof x === "function" ? x() : x; }
   function checkVals(form, name) {
     var nodes = form.querySelectorAll('input[name="' + name + '"]:checked');
     return Array.prototype.map.call(nodes, function (n) { return n.value; });
@@ -225,7 +237,10 @@
       heading: "How many days a week do you want to train?",
       render: function (box) { box.appendChild(radioGroup("days_per_week", DAYS_OPTIONS, answers.days_per_week)); },
       collect: function (form) { return { days_per_week: radioVal(form, "days_per_week") }; },
-      validate: function (v) { return !v.days_per_week ? ["Please choose how many days a week you want to train."] : []; }
+      validate: function (v) {
+        return !inOptions(DAYS_OPTIONS, v.days_per_week)
+          ? ["Please choose how many days a week you want to train — or that you’re not looking for training."] : [];
+      }
     },
     {
       key: "budget",
@@ -236,10 +251,13 @@
     },
     {
       key: "timing",
-      heading: "Preferred class timing",
+      // Someone here only for Ho'oponopono / lifestyle coaching isn't coming
+      // to "classes" — same time windows, wording that fits both kinds of client.
+      heading: function () { return answers.days_per_week === NO_TRAINING ? "Preferred session timing" : "Preferred class timing"; },
+      hint: function () { return answers.days_per_week === NO_TRAINING ? "For our calls and sessions together" : ""; },
       render: function (box) { box.appendChild(radioGroup("timing", TIMING_OPTIONS, answers.timing)); },
       collect: function (form) { return { timing: radioVal(form, "timing") }; },
-      validate: function (v) { return !v.timing ? ["Please choose a preferred class timing."] : []; }
+      validate: function (v) { return !v.timing ? ["Please choose a preferred time."] : []; }
     },
     {
       key: "source",
@@ -302,8 +320,9 @@
     var errorBox = el("div", { class: "pt-app__error-box", role: "alert" });
     form.appendChild(errorBox);
 
-    form.appendChild(el("h2", { class: "pt-app__section-heading", text: step.heading }));
-    if (step.hint) form.appendChild(el("p", { class: "pt-app__hint", text: step.hint }));
+    form.appendChild(el("h2", { class: "pt-app__section-heading", text: resolve(step.heading) }));
+    var hint = resolve(step.hint);
+    if (hint) form.appendChild(el("p", { class: "pt-app__hint", text: hint }));
 
     var fields = el("div", { class: "pt-app__fields" });
     step.render(fields);
@@ -403,7 +422,8 @@
     stepWrap.appendChild(el("h2", { text: "Thank you for showing your interest." }));
     stepWrap.appendChild(el("p", {
       class: "pt-app__body",
-      text: "We'll get back to you when classes open up that fit your preferences. Thank you for your time — I hope to start working with you soon."
+      text: (answers.days_per_week === NO_TRAINING ? "We'll get back to you when a slot opens up that fits your preferences." : "We'll get back to you when classes open up that fit your preferences.") +
+        " Thank you for your time — I hope to start working with you soon."
     }));
     stepWrap.appendChild(el("div", { class: "pt-app__decline-wrap" }, [
       el("a", { class: "pt-app__quiet-link", href: "/", text: "Back to homepage" })
