@@ -52,12 +52,16 @@
   // Budgets below the floor — selecting one routes to a polite decline
   // instead of the standard thank-you (the submission is still recorded).
   var BUDGET_BELOW_FLOOR = ["under-30000"];
+  // "Custom time" replaces the old "None of these": it says the same thing
+  // and also tells me what does work. Nothing downstream branches on the old
+  // "none" value (sheet, email and coach dashboard just display it).
   var TIMING_OPTIONS = [
     { value: "early-morning", label: "Early morning (6–8 AM)" },
     { value: "early-afternoon", label: "Early afternoon (11 AM–2 PM)" },
     { value: "early-evening", label: "Early evening (5–7 PM)" },
-    { value: "none", label: "None of these" }
+    { value: "custom", label: "Custom time" }
   ];
+  var CUSTOM_TIME_MAX = 80;
   var SOURCE_OPTIONS = [
     { value: "instagram", label: "Instagram" },
     { value: "youtube", label: "YouTube" },
@@ -172,6 +176,10 @@
   function inOptions(options, value) {
     return options.some(function (o) { return o.value === value; });
   }
+  // Free text from a visitor: drop control characters, collapse whitespace, cap length.
+  function cleanText(s, max) {
+    return String(s == null ? "" : s).replace(/[\u0000-\u001F\u007F]+/g, " ").replace(/\s+/g, " ").trim().slice(0, max);
+  }
   // Steps may give a heading/hint as a function of the answers so far.
   function resolve(x) { return typeof x === "function" ? x() : x; }
   function checkVals(form, name) {
@@ -255,9 +263,42 @@
       // to "classes" — same time windows, wording that fits both kinds of client.
       heading: function () { return answers.days_per_week === NO_TRAINING ? "Preferred session timing" : "Preferred class timing"; },
       hint: function () { return answers.days_per_week === NO_TRAINING ? "For our calls and sessions together" : ""; },
-      render: function (box) { box.appendChild(radioGroup("timing", TIMING_OPTIONS, answers.timing)); },
-      collect: function (form) { return { timing: radioVal(form, "timing") }; },
-      validate: function (v) { return !v.timing ? ["Please choose a preferred time."] : []; }
+      render: function (box) {
+        var group = radioGroup("timing", TIMING_OPTIONS, answers.timing);
+        var custom = el("input", {
+          type: "text", class: "pt-app__other-input", name: "timing_custom", id: "f-timing-custom",
+          maxlength: String(CUSTOM_TIME_MAX), autocomplete: "off", enterkeyhint: "done",
+          "aria-label": "Your preferred time", placeholder: "e.g. weekdays after 8 PM",
+          value: answers.timing_custom || ""
+        });
+        custom.hidden = answers.timing !== "custom";
+        var customLabel = Array.prototype.find.call(group.querySelectorAll(".pt-app__option"), function (l) {
+          var i = l.querySelector("input"); return i && i.value === "custom";
+        });
+        if (customLabel) customLabel.appendChild(custom);
+        box.appendChild(group);
+      },
+      onChange: function (form, evt, pointerDriven) {
+        var custom = form.querySelector('[name="timing_custom"]');
+        if (!custom || !evt.target || evt.target.name !== "timing") return;
+        var isCustom = radioVal(form, "timing") === "custom";
+        custom.hidden = !isCustom;
+        // Tap/click straight into the field; arrow-key selection keeps focus on
+        // the radio so keyboard users can still move through the options.
+        if (isCustom && pointerDriven) { try { custom.focus(); } catch (err) {} }
+      },
+      collect: function (form) { return { timing: radioVal(form, "timing"), timing_custom: cleanText(val(form, "timing_custom"), CUSTOM_TIME_MAX) }; },
+      validate: function (v) {
+        if (!inOptions(TIMING_OPTIONS, v.timing)) return ["Please choose a preferred time."];
+        if (v.timing === "custom" && !/[\p{L}\p{N}]/u.test(v.timing_custom || "")) return ["Please tell us what time works for you — you selected “Custom time”."];
+        return [];
+      },
+      errorFocus: function (form, v) {
+        if (v.timing !== "custom") return null;
+        var custom = form.querySelector('[name="timing_custom"]');
+        if (custom) custom.setAttribute("aria-invalid", "true");
+        return custom;
+      }
     },
     {
       key: "source",
@@ -347,10 +388,18 @@
     mount.appendChild(card);
 
     // Autosave + source-other reveal
-    form.addEventListener("input", function () { mergeInto(step.collect(form)); });
-    form.addEventListener("change", function () {
+    form.addEventListener("input", function (evt) {
+      if (evt.target && evt.target.removeAttribute) evt.target.removeAttribute("aria-invalid");
       mergeInto(step.collect(form));
-      if (step.onChange) step.onChange(form);
+    });
+    // Was the last interaction a pointer (vs. keyboard)? Lets a step decide
+    // whether moving focus on change would be welcome.
+    var pointerDriven = false;
+    form.addEventListener("pointerdown", function () { pointerDriven = true; });
+    form.addEventListener("keydown", function () { pointerDriven = false; });
+    form.addEventListener("change", function (evt) {
+      mergeInto(step.collect(form));
+      if (step.onChange) step.onChange(form, evt, pointerDriven);
     });
 
     form.addEventListener("submit", function (evt) {
@@ -362,6 +411,8 @@
       var errs = step.validate(vals);
       if (errs.length) {
         renderErrors(errorBox, errs);
+        var bad = step.errorFocus ? step.errorFocus(form, vals) : null;
+        if (bad) { try { bad.focus(); } catch (err) {} }
         errorBox.scrollIntoView({ behavior: "smooth", block: "nearest" });
         return;
       }
@@ -387,7 +438,11 @@
     var payload = {
       name: data.name, email: data.email, age: data.age, gender: data.gender,
       requirements: (data.requirements || []).join(", "),
-      days_per_week: data.days_per_week, budget: data.budget, timing: data.timing,
+      days_per_week: data.days_per_week, budget: data.budget,
+      // The sheet has a single "Timing" column and no column for free text, so a
+      // custom time travels inside it ("custom: weekdays after 8 PM") — no change
+      // to the deployed Apps Script needed, and it reads fine in the sheet/email.
+      timing: data.timing === "custom" ? "custom: " + cleanText(data.timing_custom, CUSTOM_TIME_MAX) : data.timing,
       source: data.source, source_other: data.source_other, start_when: data.start_when,
       company: data.company, // honeypot
       submitted_at: new Date().toISOString()

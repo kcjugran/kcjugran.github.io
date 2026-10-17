@@ -237,9 +237,12 @@
   background: rgba(58, 74, 62, 0.06);
 }
 
-/* Native input stays in the DOM (and tabbable) for accessibility, but is
-   visually hidden — the ::before dot/check below is the visible control. */
-.pt-app__option input {
+/* Native radio/checkbox stays in the DOM (and tabbable) for accessibility, but
+   is visually hidden — the ::before dot/check below is the visible control.
+   Scoped to radio/checkbox: a text input inside a card (the "Other" /
+   "Custom time" reveal) must stay visible and tappable. */
+.pt-app__option input[type="radio"],
+.pt-app__option input[type="checkbox"] {
   position: absolute;
   opacity: 0;
   width: 1px;
@@ -293,7 +296,8 @@
   transform: rotate(40deg);
 }
 
-.pt-app__option:has(input:focus-visible) {
+.pt-app__option:has(input[type="radio"]:focus-visible),
+.pt-app__option:has(input[type="checkbox"]:focus-visible) {
   outline: 2px solid var(--sage);
   outline-offset: 2px;
 }
