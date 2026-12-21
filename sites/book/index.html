@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Book 1 free session with Karan</title>
+<meta name="description" content="Live online classes for people over 40 and their parents. Book a free session on video call.">
+<meta property="og:title" content="Book 1 free session with Karan">
+<meta property="og:description" content="Live online classes. Get stronger after 40, from home.">
+<meta property="og:image" content="karan.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+<!--
+  The ONE button of Karan's funnel (decided 2026-12-21): "Book 1 free session".
+  Headline = strength and movement for over-40s and their parents. Flow (Karan, 2026-12-21):
+  who -> the ONE main goal -> age -> when they could come regularly -> price (yes/no only) ->
+  plan -> video consent -> name. Goal is multi-select and every answer is the 40+ classes (Karan 2026-12-21:
+  Ho'oponopono is OFF this page; it gets its own place later).
+  "No" to the price ends politely, but still sends a message so Karan has their number.
+  Paid route: video -> pay ₹79 booking charge by UPI (data-upi on the card; Karan 2026-12-21:
+  "the class itself is free ... a 79 rupee booking charge") -> message says paid, Karan checks his UPI app.
+  Prices are the founding prices; when they change, edit the price and plan steps.
+
+  Nothing is stored and nothing goes to a server: the answers become the text of a WhatsApp
+  message that the person sends themselves. Karan replies to fix a time (his option A).
+  Style = the existing Living Foundations site (sage/cream, Playfair + Inter), not a new one.
+-->
+<style>
+:root{--cream:#F9F8F6;--cream-alt:#F2EFE9;--sand:#E5E1DA;--sand-dark:#8C8578;--sage:#3A4A3E;--sage-light:#4A5D4E;--charcoal:#2C2C2C;--ink:#1A1A1A;--mute:#6f695e;
+  --sans:"Inter",ui-sans-serif,system-ui,sans-serif;--display:"Playfair Display",Georgia,serif;--ease:cubic-bezier(.23,1,.32,1)}
+*{box-sizing:border-box}[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;font-family:var(--sans);background:var(--cream);color:var(--charcoal);line-height:1.6}
+main{max-width:34rem;margin:0 auto;padding:2rem 1.25rem 3rem}
+.kicker{display:block;font-size:.78rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--sage);margin:0 0 .9rem}
+h1{font-family:var(--display);font-weight:600;color:var(--ink);font-size:clamp(2.3rem,7vw,3.4rem);line-height:1.04;letter-spacing:-.025em;margin:0 0 1rem}
+.lede{font-size:1.1rem;color:var(--charcoal);margin:0 0 1.5rem}
+.who{display:flex;align-items:center;gap:1rem;margin:0 0 1.75rem}
+.who img{width:76px;height:76px;border-radius:50%;object-fit:cover;flex:none;border:2px solid var(--sand)}
+.who b{display:block;color:var(--ink);font-size:1.05rem}
+.who span{font-size:.92rem;color:var(--mute)}
+.card{padding:1.5rem 1.35rem 1.6rem;background:var(--cream-alt);border:1px solid var(--sand);border-radius:18px;box-shadow:0 1px 2px rgba(26,26,26,.05),0 18px 36px -24px rgba(26,26,26,.25)}
+.bar{display:flex;align-items:center;justify-content:space-between;min-height:2.75rem;margin:-.6rem 0 .1rem;font-size:.88rem;color:var(--mute)}
+.back{min-height:2.75rem;padding:0 .75rem 0 0;border:0;background:none;font:600 .95rem var(--sans);color:var(--sage);cursor:pointer}
+.card h2{font-family:var(--display);font-weight:600;color:var(--ink);font-size:clamp(1.45rem,4.5vw,1.8rem);line-height:1.2;margin:0 0 .3rem}
+.card h2:focus{outline:none}
+.hint{margin:0 0 .4rem;color:var(--mute);font-size:.95rem}
+.opt{display:flex;align-items:center;gap:.85rem;width:100%;min-height:3.75rem;margin-top:.7rem;padding:.8rem 1.1rem;text-align:left;font:600 1.08rem/1.35 var(--sans);color:var(--ink);background:var(--cream);border:1.5px solid var(--sand);border-radius:12px;cursor:pointer;transition:border-color 160ms var(--ease),transform 160ms var(--ease),background-color 160ms var(--ease)}
+.opt small{display:block;font-weight:400;font-size:.9rem;color:var(--mute)}
+.opt:active{transform:scale(.98)}
+.opt:focus-visible,.back:focus-visible,.go:focus-visible,.next:focus-visible{outline:3px solid var(--sage);outline-offset:2px}
+.opt[aria-pressed="true"]{border-color:var(--sage);background:#fff;box-shadow:inset 0 0 0 1px var(--sage)}
+.box{flex:none;width:1.35rem;height:1.35rem;border:2px solid var(--sand-dark);border-radius:6px;display:grid;place-items:center;transition:background-color 160ms var(--ease),border-color 160ms var(--ease)}
+.opt[aria-pressed="true"] .box{background:var(--sage);border-color:var(--sage)}
+.box svg{width:.85rem;height:.85rem;opacity:0;transition:opacity 120ms var(--ease)}
+.opt[aria-pressed="true"] .box svg{opacity:1}
+.go,.next{display:block;width:100%;margin-top:1.1rem;padding:1rem 1.25rem;border:0;border-radius:100px;text-align:center;text-decoration:none;font:700 1.1rem var(--sans);color:var(--cream);background:var(--sage);cursor:pointer;transition:background-color 160ms var(--ease),transform 160ms var(--ease),opacity 160ms var(--ease)}
+.next[disabled]{opacity:.45;cursor:default}
+.go:active,.next:not([disabled]):active{transform:scale(.97)}
+.consent{margin:.2rem 0 .2rem;padding:1rem 1.1rem;background:var(--cream);border:1px solid var(--sand);border-left:4px solid var(--sage);border-radius:10px}
+.consent p{margin:0;font-size:1.02rem;color:var(--ink)}
+.consent p+p{margin-top:.5rem;font-size:.93rem;color:var(--mute)}
+.field{display:block;margin:.9rem 0 1rem}
+.field span{display:block;font-size:.82rem;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--sand-dark);margin-bottom:.4rem}
+.field input{width:100%;font:1.05rem var(--sans);padding:.85rem 1rem;color:var(--charcoal);background:var(--cream);border:1px solid var(--sand);border-radius:10px}
+.field input:focus-visible{outline:none;border-color:var(--sage);box-shadow:0 0 0 3px rgba(58,74,62,.16)}
+.msg{margin:0;padding:.9rem 1.1rem;white-space:pre-line;font-size:.95rem;line-height:1.55;color:var(--charcoal);background:var(--cream);border-left:4px solid var(--sage);border-radius:4px 12px 12px 4px}
+.copy-link{display:block;margin:.4rem auto 0;min-height:44px;padding:.5rem 1rem;border:0;background:none;font:600 .88rem var(--sans);color:var(--sage);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.upi-id{font-weight:700;color:var(--ink);user-select:all;white-space:nowrap}
+.after{margin:.9rem 0 0;font-size:.9rem;color:var(--mute);text-align:center}
+.steps{list-style:none;padding:0;margin:2.25rem 0 0;display:grid;gap:.9rem}
+.steps li{display:flex;gap:.9rem;align-items:baseline}
+.steps b{flex:none;font-family:var(--display);font-size:1.6rem;line-height:1;color:var(--sage);width:1.4rem}
+.quote{margin:2.25rem 0 0;padding:1.25rem 0 0;border-top:1px solid var(--sand)}
+.quote p{margin:0;font-family:var(--display);font-size:1.35rem;line-height:1.35;color:var(--ink)}
+.quote cite{display:block;margin-top:.5rem;font-style:normal;font-size:.9rem;color:var(--mute)}
+.small{margin:1.75rem 0 0;font-size:.85rem;color:var(--mute)}
+@media (hover:hover) and (pointer:fine){.opt:hover{border-color:var(--sage)}.go:hover,.next:not([disabled]):hover{background:var(--sage-light)}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+  <span class="kicker">Live online classes · For 40+</span>
+  <h1>Get stronger after 40, from home.</h1>
+  <p class="lede">Book one free live session with me on video call (₹79 booking charge). Tell me what you want help with, and I'll take you through it, correcting you by voice as you move.</p>
+  <div class="who"><img src="karan.jpg" alt="Karan, smiling, in a green t-shirt" width="76" height="76"><div><b>Karan</b><span>Movement and strength coach · @karan_chandra_jugran</span></div></div>
+
+  <div class="card" id="book" data-w3f="8de63671-7955-4702-af40-f075809eef7a" data-upi="kcjugran@ybl" data-fee="79">
+    <div class="bar"><span id="count">Step 1</span><button type="button" class="back" id="back" hidden>Back</button></div>
+
+    <section data-step="you">
+      <h2 tabindex="-1">First, who am I talking to?</h2>
+      <label class="field"><span>Your first name</span>
+        <input type="text" id="name" autocomplete="given-name" maxlength="40" enterkeyhint="next"></label>
+      <label class="field"><span>Your WhatsApp number</span>
+        <input type="tel" id="phone" autocomplete="tel-national" inputmode="numeric" maxlength="14" placeholder="10 digits" enterkeyhint="done"></label>
+      <button type="button" class="next" id="you-next" disabled>Next</button>
+    </section>
+
+    <section data-step="who" hidden>
+      <h2 tabindex="-1">Who is this for?</h2>
+      <button type="button" class="opt" data-say="me">Me</button>
+      <button type="button" class="opt" data-say="someone else"><span>Someone else<small>A parent, partner, friend</small></span></button>
+    </section>
+
+    <section data-step="goal" hidden>
+      <h2 tabindex="-1">What do you want help with?</h2>
+      <p class="hint">Pick all that apply.</p>
+      <button type="button" class="opt" aria-pressed="false" data-pick="stay fit and active with age"><span class="box" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span>Stay fit and active with age</span></button>
+      <button type="button" class="opt" aria-pressed="false" data-pick="build muscle"><span class="box" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span>Build muscle</span></button>
+      <button type="button" class="opt" aria-pressed="false" data-pick="fewer aches and pains"><span class="box" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span>Fewer aches and pains</span></button>
+      <button type="button" class="opt" aria-pressed="false" data-pick="calm my mind, gain clarity"><span class="box" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span>Calm my mind, gain clarity</span></button>
+      <button type="button" class="opt" aria-pressed="false" id="other"><span class="box" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span>Something else</span></button>
+      <div id="other-box" hidden>
+        <label class="field"><span>Tell me in a line</span>
+          <input type="text" id="other-text" maxlength="120" autocomplete="off"></label>
+      </div>
+      <button type="button" class="next" id="goal-next" disabled>Next</button>
+    </section>
+
+    <section data-step="age" hidden>
+      <h2 tabindex="-1">Age of the person training?</h2>
+      <button type="button" class="opt" data-say="under 40">Under 40</button>
+      <button type="button" class="opt" data-say="40 to 50">40 to 50</button>
+      <button type="button" class="opt" data-say="50 to 60">50 to 60</button>
+      <button type="button" class="opt" data-say="60 or above">60 or above</button>
+    </section>
+
+    <section data-step="time" hidden>
+      <h2 tabindex="-1">If you join, when could you come regularly?</h2>
+      <p class="hint">Pick every time that works for you. Most batches run 6 to 9 am.</p>
+      <button type="button" class="opt" aria-pressed="false" data-pick="early morning (6 to 9 am)"><span class="box" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span>Early morning<small>6 to 9 am</small></span></button>
+      <button type="button" class="opt" aria-pressed="false" data-pick="late morning (9 am to 12 noon)"><span class="box" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span>Late morning<small>9 am to 12 noon</small></span></button>
+      <button type="button" class="opt" aria-pressed="false" data-pick="afternoon (12 noon to 5 pm)"><span class="box" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span>Afternoon<small>12 noon to 5 pm</small></span></button>
+      <button type="button" class="opt" aria-pressed="false" data-pick="evening (after 5 pm)"><span class="box" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span>Evening<small>After 5 pm</small></span></button>
+      <p class="hint">Picking a time doesn't promise a batch at that time. Batch times are set by what suits most people. Your free session time we fix together on WhatsApp.</p>
+      <button type="button" class="next" id="time-next" disabled>Next</button>
+    </section>
+
+    <section data-step="price" hidden>
+      <h2 tabindex="-1">Is this a fit for you?</h2>
+      <div class="consent">
+        <p><strong>My live batches are ₹6,000 to ₹10,000 a month.</strong></p>
+        <p>Small groups of 5, so I can see you and correct you. Your first session is free either way.</p>
+      </div>
+      <button type="button" class="opt" data-say="yes">Yes, that works for me</button>
+      <button type="button" class="opt" data-say="no">No, not right now</button>
+    </section>
+
+    <section data-step="plan" hidden>
+      <h2 tabindex="-1">Which plan interests you?</h2>
+      <p class="hint">Founding price for the first members. You decide after your free session.</p>
+      <button type="button" class="opt" data-say="5 days a week (₹10,000 a month)"><span>5 days a week<small>₹10,000 a month</small></span></button>
+      <button type="button" class="opt" data-say="3 days a week (₹6,000 a month)"><span>3 days a week<small>₹6,000 a month</small></span></button>
+      <button type="button" class="opt" data-say="not sure, decide after my session">Not sure yet</button>
+    </section>
+
+    <section data-step="video" hidden>
+      <h2 tabindex="-1">Can I use the video?</h2>
+      <div class="consent">
+        <p><strong>I record free sessions. Can I use your session video to promote my classes online?</strong></p>
+        <p>You'll be on camera while I teach. Tell me honestly.</p>
+      </div>
+      <button type="button" class="opt" data-say="yes">Yes, that's fine</button>
+      <button type="button" class="opt" data-say="no">No, keep it private</button>
+    </section>
+
+    <section data-step="pay" hidden>
+      <h2 tabindex="-1">Hold your slot: ₹79</h2>
+      <div class="consent">
+        <p><strong>The session is free. Booking it costs ₹79.</strong></p>
+        <p>It keeps the slots for people who really want to come.</p>
+      </div>
+      <p class="hint">Tap Pay, then come back and paste the 12-digit reference number from your payment screen.</p>
+      <a class="go" id="upi" href="#">Pay ₹79 by UPI</a>
+      <button type="button" class="copy-link" id="copy-upi">App didn't open? Copy UPI ID</button>
+      <span id="upi-id" hidden></span>
+      <label class="field"><span>After paying: the 12-digit UPI reference number</span>
+        <input type="text" id="utr" inputmode="numeric" maxlength="12" autocomplete="off" placeholder="12 digits"></label>
+      <button type="button" class="next" id="paid" disabled>Continue</button>
+    </section>
+
+    <section data-step="send" hidden>
+      <h2 tabindex="-1" id="send-title">Your message is ready</h2>
+      <p class="hint" id="send-hint" hidden>Thank you for your interest. If I open another option or a timing that suits you, I'll message you. Send this so I can reach you.</p>
+      <p class="msg" id="msg"></p>
+      <button type="button" class="go" id="go">Send</button>
+      <p class="after" id="after"></p>
+    </section>
+  </div>
+  <noscript><p>DM me on Instagram <a href="https://instagram.com/karan_chandra_jugran">@karan_chandra_jugran</a> and tell me what you would like help with.</p></noscript>
+
+  <ol class="steps">
+    <li><b>1</b><span>Your name, number and a few quick taps.</span></li>
+    <li><b>2</b><span>Press send.</span></li>
+    <li><b>3</b><span>I reply with a time, and we do your session live on video call.</span></li>
+  </ol>
+
+  <blockquote class="quote">
+    <p>"If I had to use one word, I'd say insightful rather than informative."</p>
+    <cite>Amritash, after a session</cite>
+  </blockquote>
+  <p class="small">The first members of my morning batches get a founding price. I'll tell you about it after your session, only if you want it.</p>
+</main>
+
+<script>
+(function () {
+  "use strict";
+  var box = document.getElementById("book");
+  var steps = [].slice.call(box.querySelectorAll("[data-step]"));
+  var back = document.getElementById("back"), count = document.getElementById("count");
+  var name = document.getElementById("name"), msg = document.getElementById("msg"), go = document.getElementById("go");
+  var title = document.getElementById("send-title"), hint = document.getElementById("send-hint"), after = document.getElementById("after");
+  var said = {}, trail = ["you"], lastText = "";
+
+  // The route depends on the answers: "no" to the price ends politely.
+  function route() {
+    var r = ["you", "who", "goal", "age", "time", "price"];
+    if (said.price === "no") { return r.concat("send"); }
+    // Under 40: no batch for them yet, so no video question and no ₹79; they go on the register instead.
+    if (said.age === "under 40") { return r.concat("plan", "send"); }
+    return r.concat("plan", "video", "pay", "send");
+  }
+  function next(here) { var r = route(); return r[r.indexOf(here) + 1]; }
+
+  function write() {
+    var who = name.value.replace(/\s+/g, " ").trim(), hi = who ? "Hi KC, I'm " + who + "." : "Hi KC.";
+    var facts = ["Number: " + phoneDigits(), "For: " + said.who, "Wants help with: " + said.goal, "Age: " + said.age, "Can come regularly: " + said.time];
+    var young = said.age === "under 40", noFit = !young && said.price === "no", lines;
+    if (young) {
+      lines = [hi + " Please tell me when an under-40 batch opens."].concat(facts);
+      if (said.price === "yes") { lines.push("Price range OK: yes", "Plan: " + said.plan); } else { lines.push("Price range OK: no"); }
+    } else if (noFit) {
+      lines = [hi + " Your batches don't fit my budget right now. Please message me if you open another option."].concat(facts);
+    } else {
+      lines = [hi + (said.who === "me" ? " I'd like to book my free session." : " I'd like to book a free session for someone else.")].concat(facts);
+      lines.push("Price range OK: yes", "Plan: " + said.plan);
+      lines.push("OK to use the video: " + said.video);
+      lines.push("Booking charge: ₹" + box.dataset.fee + " paid, UPI ref " + said.pay);
+    }
+    title.textContent = young ? "You're on the list" : noFit ? "Thank you" : "Your message is ready";
+    hint.textContent = young
+      ? "My batches right now are for people over 40. Under-40 batches aren't open yet, but I have your details and I'll message you when one starts. Send this so I can reach you."
+      : "Thank you for your interest. If I open another option or a timing that suits you, I'll message you. Send this so I can reach you.";
+    hint.hidden = !(young || noFit);
+    after.textContent = (young || noFit) ? "Press send. I'll message you on WhatsApp if something opens up."
+                                         : "Press send. I'll message you on WhatsApp with a time for your free session.";
+    var text = lines.join("\n");
+    msg.textContent = text;
+    lastText = text;
+  }
+  function show(focus) {
+    var here = trail[trail.length - 1], r = route();
+    steps.forEach(function (s) { s.hidden = s.dataset.step !== here; });
+    back.hidden = trail.length === 1;
+    count.textContent = "Step " + (r.indexOf(here) + 1) + " of " + r.length;
+    if (here === "send") { write(); }
+    if (focus) { box.querySelector('[data-step="' + here + '"] h2').focus({ preventScroll: true }); box.scrollIntoView({ block: "nearest" }); }
+  }
+  steps.forEach(function (s) {
+    var all = s.querySelectorAll(".opt");
+    [].forEach.call(all, function (b) {
+      if (!b.hasAttribute("data-say")) { return; } // e.g. "Copy UPI ID": an action, not an answer
+      b.addEventListener("click", function () {
+        var step = s.dataset.step;
+        said[step] = b.dataset.say;
+        [].forEach.call(all, function (o) { o.setAttribute("aria-pressed", String(o === b)); });
+        trail.push(next(step));
+        show(true);
+      });
+    });
+  });
+  // Going back re-opens that question, so its old answer no longer decides the route or the count.
+  back.addEventListener("click", function () {
+    trail.pop();
+    var here = trail[trail.length - 1];
+    delete said[here];
+    show(true);
+  });
+  // Step 1: name + a 10-digit Indian mobile (a +91 or 0 in front is dropped). Next stays locked until both are there.
+  var phone = document.getElementById("phone"), youNext = document.getElementById("you-next");
+  function phoneDigits() { var d = phone.value.replace(/\D/g, ""); if (d.length > 10) { d = d.replace(/^(91|0)/, ""); } return d; }
+  function youCheck() { youNext.disabled = !(name.value.trim() && /^[6-9]\d{9}$/.test(phoneDigits())); }
+  name.addEventListener("input", youCheck);
+  phone.addEventListener("input", youCheck);
+  name.addEventListener("keydown", function (e) { if (e.key === "Enter") { phone.focus(); } });
+  phone.addEventListener("keydown", function (e) { if (e.key === "Enter" && !youNext.disabled) { youNext.click(); } });
+  youNext.addEventListener("click", function () { if (youNext.disabled) { return; } trail.push(next("you")); show(true); });
+  // The UPI ID is one attribute on the card: when the business number's ID arrives, change data-upi and nothing else.
+  var upi = box.dataset.upi, fee = box.dataset.fee;
+  var q = "pay?pa=" + encodeURIComponent(upi) + "&pn=" + encodeURIComponent("KC") +
+    "&am=" + fee + ".00&cu=INR&tn=" + encodeURIComponent("Session booking");
+  // Android Chrome ignores a bare upi:// tap on some phones; the intent:// form makes it open the app picker.
+  document.getElementById("upi").href = /Android/i.test(navigator.userAgent) ? "intent://" + q + "#Intent;scheme=upi;end" : "upi://" + q;
+  document.getElementById("upi-id").textContent = upi;
+  // A "Pay" deep link (upi:// or intent://) did nothing on Karan's phone (2026-12-21): UPI apps seem to refuse web links
+  // to a personal UPI ID. Copy-and-pay works everywhere. A merchant payment link (Paytm/PhonePe Business) can replace this later.
+  var copy = document.getElementById("copy-upi");
+  copy.addEventListener("click", function () {
+    var done = function () { copy.textContent = "Copied: " + upi; };
+    if (navigator.clipboard && window.isSecureContext) { navigator.clipboard.writeText(upi).then(done, done); return; }
+    var t = document.createElement("textarea"); t.value = upi; document.body.appendChild(t); t.select();
+    try { document.execCommand("copy"); } catch (e) {} document.body.removeChild(t); done();
+  });
+  // Goal: tick any number; "Something else" needs its line. Next stays locked until the answer is complete.
+  var picks = [].slice.call(box.querySelectorAll('[data-step="goal"] [data-pick]')), other = document.getElementById("other"),
+      otherBox = document.getElementById("other-box"), otherText = document.getElementById("other-text"),
+      goalNext = document.getElementById("goal-next");
+  function goalCheck() {
+    var on = picks.some(function (b) { return b.getAttribute("aria-pressed") === "true"; }), o = other.getAttribute("aria-pressed") === "true";
+    goalNext.disabled = !(on || o) || (o && !otherText.value.trim());
+  }
+  picks.concat(other).forEach(function (b) {
+    b.addEventListener("click", function () {
+      b.setAttribute("aria-pressed", String(b.getAttribute("aria-pressed") !== "true"));
+      otherBox.hidden = other.getAttribute("aria-pressed") !== "true";
+      if (b === other && !otherBox.hidden) { otherText.focus(); }
+      goalCheck();
+    });
+  });
+  otherText.addEventListener("input", goalCheck);
+  goalNext.addEventListener("click", function () {
+    var got = picks.filter(function (b) { return b.getAttribute("aria-pressed") === "true"; }).map(function (b) { return b.dataset.pick; });
+    if (other.getAttribute("aria-pressed") === "true") { got.push("something else: " + otherText.value.replace(/\s+/g, " ").trim()); }
+    if (!got.length) { return; }
+    said.goal = got.join(", "); trail.push(next("goal")); show(true);
+  });
+  // Time: tick any number; batch times are set by demand, so this is availability, not a booking.
+  var times = [].slice.call(box.querySelectorAll('[data-step="time"] [data-pick]')), timeNext = document.getElementById("time-next");
+  function timesOn() { return times.filter(function (b) { return b.getAttribute("aria-pressed") === "true"; }); }
+  times.forEach(function (b) {
+    b.addEventListener("click", function () {
+      b.setAttribute("aria-pressed", String(b.getAttribute("aria-pressed") !== "true"));
+      timeNext.disabled = !timesOn().length;
+    });
+  });
+  timeNext.addEventListener("click", function () {
+    var got = timesOn().map(function (b) { return b.dataset.pick; });
+    if (!got.length) { return; }
+    said.time = got.join(", "); trail.push(next("time")); show(true);
+  });
+  // Send: Web3Forms emails the lead to Karan's Gmail (his address never appears in the page; only the access key does).
+  // Stopgap until the coaching console takes these leads (planned 2026-12-24).
+  go.addEventListener("click", function () {
+    if (go.disabled) { return; }
+    go.disabled = true; go.textContent = "Sending...";
+    fetch("https://api.web3forms.com/submit", {
+      method: "POST", headers: { "Content-Type": "application/json", "Accept": "application/json" },
+      body: JSON.stringify({ access_key: box.dataset.w3f, subject: "New lead: " + name.value.trim() + " (" + said.age + ")",
+        from_name: "Booking page", message: lastText, botcheck: "" })
+    }).then(function (r) { return r.json(); }).then(function (j) {
+      if (!j.success) { throw new Error("not sent"); }
+      title.textContent = "Done. Thank you!"; hint.hidden = true; msg.hidden = true; go.hidden = true;
+      after.textContent = "I'll message you on WhatsApp soon.";
+    }).catch(function () {
+      go.disabled = false; go.textContent = "Try again";
+      after.textContent = "That didn't go through. Check your internet and try again, or DM me on Instagram @karan_chandra_jugran.";
+    });
+  });
+  // No click on "Continue" until a real-looking reference (12 digits) is typed; Karan matches it in his UPI app.
+  var utr = document.getElementById("utr"), paid = document.getElementById("paid");
+  utr.addEventListener("input", function () { utr.value = utr.value.replace(/\D/g, "").slice(0, 12); paid.disabled = utr.value.length !== 12; });
+  paid.addEventListener("click", function () { if (utr.value.length !== 12) { return; } said.pay = utr.value; trail.push(next("pay")); show(true); });
+  show(false);
+})();
+</script>
+</body>
+</html>

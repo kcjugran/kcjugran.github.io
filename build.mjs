@@ -503,6 +503,12 @@ console.log("[build] articles -> /articles/");
 }
 
 // ---------------------------------------------------------------------------
+// 7b. book -> /book/ (standalone booking page for the 40+ classes, copied as-is; Karan 2026-12-21)
+// ---------------------------------------------------------------------------
+console.log("[build] book -> /book/");
+copyDir(path.join(ROOT, "sites", "book"), path.join(DIST, "book"));
+
+// ---------------------------------------------------------------------------
 // 8. root-level discovery files: robots.txt, sitemap.xml (index),
 //    sitemap-pages.xml (static pages), llms.txt (master AI index).
 //
