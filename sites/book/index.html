@@ -360,13 +360,8 @@ h1{font-family:var(--display);font-weight:600;color:var(--ink);font-size:clamp(2
   var paid = document.getElementById("paid"), timer = null;
   function startLock() {
     if (timer || !paid.disabled) { return; }
-    var left = 20;
-    paid.textContent = "Continue in " + left + "s";
-    timer = setInterval(function () {
-      left -= 1;
-      if (left > 0) { paid.textContent = "Continue in " + left + "s"; return; }
-      clearInterval(timer); timer = null; paid.disabled = false; paid.textContent = "I've paid. Continue";
-    }, 1000);
+    // Silent on purpose: no countdown shown, so nobody learns that waiting is enough (Karan, 2026-12-21).
+    timer = setTimeout(function () { timer = null; paid.disabled = false; }, 20000);
   }
   document.getElementById("upi").addEventListener("click", startLock);
   document.getElementById("copy-upi").addEventListener("click", startLock);
