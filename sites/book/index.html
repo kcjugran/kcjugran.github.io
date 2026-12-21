@@ -172,12 +172,10 @@ h1{font-family:var(--display);font-weight:600;color:var(--ink);font-size:clamp(2
         <p><strong>The session is free. Booking it costs ₹79.</strong></p>
         <p>It keeps the slots for people who really want to come.</p>
       </div>
-      <p class="hint">Tap Pay, then come back and paste the 12-digit reference number from your payment screen.</p>
+      <p class="hint">Tap Pay, finish the payment, then come back here and continue.</p>
       <a class="go" id="upi" href="#">Pay ₹79 by UPI</a>
       <button type="button" class="copy-link" id="copy-upi">App didn't open? Copy UPI ID</button>
       <span id="upi-id" hidden></span>
-      <label class="field"><span>After paying: the 12-digit UPI reference number</span>
-        <input type="text" id="utr" inputmode="numeric" maxlength="12" autocomplete="off" placeholder="12 digits"></label>
       <button type="button" class="next" id="paid" disabled>Continue</button>
     </section>
 
@@ -237,7 +235,7 @@ h1{font-family:var(--display);font-weight:600;color:var(--ink);font-size:clamp(2
       lines = [hi + (said.who === "me" ? " I'd like to book my free session." : " I'd like to book a free session for someone else.")].concat(facts);
       lines.push("Price range OK: yes", "Plan: " + said.plan);
       lines.push("OK to use the video: " + said.video);
-      lines.push("Booking charge: ₹" + box.dataset.fee + " paid, UPI ref " + said.pay);
+      lines.push("Booking charge: ₹" + box.dataset.fee + " (check it arrived in PhonePe before confirming)");
     }
     title.textContent = young ? "You're on the list" : noFit ? "Thank you" : "Your message is ready";
     hint.textContent = young
@@ -358,10 +356,22 @@ h1{font-family:var(--display);font-weight:600;color:var(--ink);font-size:clamp(2
       after.textContent = "That didn't go through. Check your internet and try again, or DM me on Instagram @karan_chandra_jugran.";
     });
   });
-  // No click on "Continue" until a real-looking reference (12 digits) is typed; Karan matches it in his UPI app.
-  var utr = document.getElementById("utr"), paid = document.getElementById("paid");
-  utr.addEventListener("input", function () { utr.value = utr.value.replace(/\D/g, "").slice(0, 12); paid.disabled = utr.value.length !== 12; });
-  paid.addEventListener("click", function () { if (utr.value.length !== 12) { return; } said.pay = utr.value; trail.push(next("pay")); show(true); });
+  // Continue unlocks 20 s after they tap Pay or Copy (a UPI payment takes about that long). Anyone who waits it out
+  // without paying gets nothing: Karan confirms a time only after the ₹79 shows in his UPI app (Karan, 2026-12-21).
+  var paid = document.getElementById("paid"), timer = null;
+  function startLock() {
+    if (timer || !paid.disabled) { return; }
+    var left = 20;
+    paid.textContent = "Continue in " + left + "s";
+    timer = setInterval(function () {
+      left -= 1;
+      if (left > 0) { paid.textContent = "Continue in " + left + "s"; return; }
+      clearInterval(timer); timer = null; paid.disabled = false; paid.textContent = "I've paid. Continue";
+    }, 1000);
+  }
+  document.getElementById("upi").addEventListener("click", startLock);
+  document.getElementById("copy-upi").addEventListener("click", startLock);
+  paid.addEventListener("click", function () { if (paid.disabled) { return; } said.pay = "tapped"; trail.push(next("pay")); show(true); });
   show(false);
 })();
 </script>
