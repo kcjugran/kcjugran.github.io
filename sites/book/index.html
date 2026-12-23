@@ -71,20 +71,61 @@ h1{font-family:var(--display);font-weight:600;color:var(--ink);font-size:clamp(2
 .steps{list-style:none;padding:0;margin:2.25rem 0 0;display:grid;gap:.9rem}
 .steps li{display:flex;gap:.9rem;align-items:baseline}
 .steps b{flex:none;font-family:var(--display);font-size:1.6rem;line-height:1;color:var(--sage);width:1.4rem}
-.quote{margin:2.25rem 0 0;padding:1.25rem 0 0;border-top:1px solid var(--sand)}
-.quote p{margin:0;font-family:var(--display);font-size:1.35rem;line-height:1.35;color:var(--ink)}
-.quote cite{display:block;margin-top:.5rem;font-style:normal;font-size:.9rem;color:var(--mute)}
-.small{margin:1.75rem 0 0;font-size:.85rem;color:var(--mute)}
-@media (hover:hover) and (pointer:fine){.opt:hover{border-color:var(--sage)}.go:hover,.next:not([disabled]):hover{background:var(--sage-light)}}
+.wide{max-width:34rem;margin:0 auto;padding:0 1.25rem 3rem}
+.sec{padding-top:2.25rem;border-top:1px solid var(--sand)}
+.sec h2{font-family:var(--display);font-weight:600;color:var(--ink);font-size:clamp(1.7rem,5vw,2.4rem);line-height:1.12;letter-spacing:-.02em;margin:0}
+.head{display:flex;align-items:flex-end;justify-content:space-between;gap:1rem;margin:0 0 1.25rem}
+.arrows{display:flex;gap:.5rem;flex:none}
+.arrows button{width:2.75rem;height:2.75rem;display:grid;place-items:center;padding:0;border:1.5px solid var(--sand);border-radius:50%;background:var(--cream);color:var(--sage);cursor:pointer;transition:border-color 160ms var(--ease),transform 160ms var(--ease)}
+.arrows button:active{transform:scale(.95)}
+.arrows svg{width:1.15rem;height:1.15rem}
+.quotes{display:flex;gap:1rem;margin:0 -1.25rem;padding:0 1.25rem .5rem;list-style:none;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:0 1.25rem;scrollbar-width:none;overscroll-behavior-x:contain}
+.quotes::-webkit-scrollbar{display:none}
+.quotes li{flex:0 0 86%;scroll-snap-align:start;display:flex;flex-direction:column;justify-content:space-between;gap:1.25rem;padding:1.4rem 1.35rem;background:var(--cream-alt);border:1px solid var(--sand);border-radius:14px}
+.quotes p{margin:0;font-family:var(--display);font-size:1.3rem;line-height:1.35;color:var(--ink)}
+.quotes cite{font-style:normal;font-size:.92rem;color:var(--mute)}
+.faq{margin-top:2.75rem}
+.faq details{border-bottom:1px solid var(--sand)}
+.faq summary{display:flex;align-items:center;justify-content:space-between;gap:1rem;min-height:3.75rem;padding:.8rem 0;font-weight:600;font-size:1.08rem;line-height:1.35;color:var(--ink);cursor:pointer;list-style:none}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary svg{flex:none;width:1.1rem;height:1.1rem;color:var(--sage);transition:transform 200ms var(--ease)}
+.faq details[open] summary svg{transform:rotate(45deg)}
+.faq details p{margin:0 0 .8rem;max-width:62ch}
+.faq details p:last-child{padding-bottom:.5rem}
+.faq .intro{margin:.8rem 0 .8rem;color:var(--mute)}
+.arrows button:focus-visible,.faq summary:focus-visible,.quotes:focus-visible,.faq a:focus-visible{outline:3px solid var(--sage);outline-offset:3px;border-radius:6px}
+.arrows button:focus-visible{border-radius:50%}
+.faq a{color:var(--sage);font-weight:600}
+.small{margin:2rem 0 0;font-size:.85rem;color:var(--mute)}
+/* PC: the pitch on the left, the form beside it, then testimonials and questions across the full width. */
+@media (min-width:60rem){
+  main{max-width:80rem;padding:4.5rem 2.5rem 4rem;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);grid-template-rows:auto 1fr;column-gap:4.5rem}
+  .pitch{grid-column:1;grid-row:1/3}
+  .steps{grid-column:2;grid-row:2;align-content:start;margin-top:2rem;padding-left:2rem}
+  .card{grid-column:2;grid-row:1;align-self:start;padding:2rem 2rem 2.1rem}
+  h1{font-size:clamp(3.4rem,5.6vw,5.4rem);margin-bottom:1.5rem;text-wrap:balance}
+  .lede{font-size:1.2rem;max-width:34rem}
+  .who{margin-bottom:1.5rem}
+  .who img{width:96px;height:96px}
+  .wide{max-width:80rem;padding:0 2.5rem 5rem}
+  .sec{padding-top:3.25rem}
+  .quotes{margin:0;padding:0 0 .5rem;scroll-padding:0;gap:1.25rem}
+  .quotes li{flex-basis:calc((100% - 2.5rem)/3);padding:1.75rem}
+  .faq{margin-top:4rem;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);column-gap:4.5rem;align-items:start}
+  .faq .side{position:sticky;top:2.5rem}
+}
+@media (hover:hover) and (pointer:fine){.arrows button:hover{border-color:var(--sage)}.opt:hover{border-color:var(--sage)}.go:hover,.next:not([disabled]):hover{background:var(--sage-light)}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
 <body>
 <main>
+  <div class="pitch">
   <span class="kicker">Live online classes · For 40+</span>
   <h1>Get stronger after 40, from home.</h1>
   <p class="lede">Book one free live session with me on video call (₹79 booking charge). Tell me what you want help with, and I'll take you through it, correcting you by voice as you move.</p>
-  <div class="who"><img src="karan.jpg" alt="Karan, smiling, in a green t-shirt" width="76" height="76"><div><b>Karan</b><span>Movement and strength coach · @karan_chandra_jugran</span></div></div>
+  <div class="who"><img src="karan.jpg" alt="Karan, smiling, in a green t-shirt" width="76" height="76"><div><b>Karan</b><span>Movement and strength coach · 10+ years · @karan_chandra_jugran</span></div></div>
+  </div>
 
   <div class="card" id="book" data-w3f="8de63671-7955-4702-af40-f075809eef7a" data-upi="kcjugran@ybl" data-fee="79">
     <div class="bar"><span id="count">Step 1</span><button type="button" class="back" id="back" hidden>Back</button></div>
@@ -193,13 +234,58 @@ h1{font-family:var(--display);font-weight:600;color:var(--ink);font-size:clamp(2
     <li><b>2</b><span>Press send.</span></li>
     <li><b>3</b><span>I reply with a time, and we do your session live on video call.</span></li>
   </ol>
-
-  <blockquote class="quote">
-    <p>"If I had to use one word, I'd say insightful rather than informative."</p>
-    <cite>Amritash, after a session</cite>
-  </blockquote>
-  <p class="small">The first members of my morning batches get a founding price. I'll tell you about it after your session, only if you want it.</p>
 </main>
+
+<div class="wide">
+  <section class="sec" aria-labelledby="said-title">
+    <div class="head"><h2 id="said-title">What they say after class</h2>
+      <div class="arrows"><button type="button" id="q-prev" aria-label="Previous"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><button type="button" id="q-next" aria-label="Next"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div></div>
+    <ul class="quotes" id="quotes" tabindex="0" aria-label="Testimonials, scroll sideways">
+      <li><p>"I liked it a lot. Your way of explaining is very effective."</p><cite>Manas</cite></li>
+      <li><p>"I do feel better. More effortless while walking, while climbing stairs."</p><cite>Akshat</cite></li>
+      <li><p>"Very useful. I understood it very well."</p><cite>Preeti</cite></li>
+      <li><p>"You explain the reason and logic behind it. The journey from beginner to intermediate was very smooth."</p><cite>Amritash</cite></li>
+      <li><p>"I am feeling lighter. I am feeling good."</p><cite>Shubha</cite></li>
+      <li><p>"It feels good. My upper body was all loose, like it was free."</p><cite>Anshul</cite></li>
+    </ul>
+  </section>
+
+  <section class="sec faq" aria-labelledby="faq-title">
+    <div class="side"><h2 id="faq-title">Questions people ask</h2>
+      <p class="intro">Something else? DM me on Instagram, <a href="https://instagram.com/karan_chandra_jugran">@karan_chandra_jugran</a>.</p></div>
+    <div>
+      <details open><summary>What time are the classes?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary>
+        <p>Mornings, between 6 and 9 am India time. Each class is one hour. You choose one hour and keep it.</p>
+        <p>You can come 5 days a week, or 3.</p>
+      </details>
+      <details open><summary>Why does it cost more than other online classes?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary>
+        <p>Because it's not a class of fifty people following a video. Think of it as personal training, shared by five.</p>
+        <p>There are never more than 5 people, and often there are fewer. I watch you move and correct you by name, live. You follow your own program, made for your body and your goal.</p>
+        <p>And you learn from someone who has been teaching for more than 10 years. For all of that, it comes to about ₹500 a class.</p>
+      </details>
+      <details><summary>What happens in a class?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary>
+        <p>We warm up for 10 to 15 minutes, and I teach you the exercises. Then 30 to 40 minutes of exercise, from your own program. We finish with stretching or breathing.</p>
+      </details>
+      <details><summary>What happens in the free session?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary>
+        <p>It's just you and me on a video call. We talk about your goals and what feels restricted in your body, and we do some movement together. Then you decide if you want to join.</p>
+      </details>
+      <details><summary>If it's free, why do I pay ₹79?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary>
+        <p>The session itself is free. ₹79 is only a booking charge. It keeps the slots for people who really want to come.</p>
+      </details>
+      <details><summary>I haven't exercised in years. Can I join?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary>
+        <p>Yes. We start from where you are today. Nobody gets forced, and if a movement doesn't suit you, I'll give you another one.</p>
+        <p>If something hurts sharply, or you have a medical condition, please ask your doctor first and tell me about it.</p>
+      </details>
+      <details><summary>What do I need at home?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary>
+        <p>A phone or laptop with a camera, a mat or towel, and a little floor space. We meet on Google Meet, and your camera stays on so I can correct you.</p>
+      </details>
+      <details><summary>What if I join and don't like it?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary>
+        <p>If you don't want the classes within your first month, tell me and you can take your money back.</p>
+      </details>
+      <p class="small">The first members of my morning batches get a founding price. I'll tell you about it after your session, only if you want it.</p>
+    </div>
+  </section>
+</div>
 
 <script>
 (function () {
@@ -367,6 +453,24 @@ h1{font-family:var(--display);font-weight:600;color:var(--ink);font-size:clamp(2
   document.getElementById("copy-upi").addEventListener("click", startLock);
   paid.addEventListener("click", function () { if (paid.disabled) { return; } said.pay = "tapped"; trail.push(next("pay")); show(true); });
   show(false);
+  // Testimonials: move on by themselves every 5 s until the reader touches them, then they stay put.
+  var row = document.getElementById("quotes"), calm = matchMedia("(prefers-reduced-motion: reduce)").matches, hover = false, seen = false, slide = null;
+  function step(dir) {
+    var w = row.children[1].offsetLeft - row.children[0].offsetLeft, end = row.scrollWidth - row.clientWidth, to = row.scrollLeft + dir * w;
+    if (dir > 0 && row.scrollLeft > end - 8) { to = 0; } else if (dir < 0 && row.scrollLeft < 8) { to = end; }
+    if (!calm) { row.scrollTo({ left: to, behavior: "smooth" }); return; }
+    // Animations switched off on this device: no sliding, the next cards fade in instead.
+    row.scrollTo({ left: to, behavior: "auto" });
+    if (row.animate) { row.animate([{ opacity: .25 }, { opacity: 1 }], { duration: 300, easing: "ease-out" }); }
+  }
+  function stop() { clearInterval(slide); }
+  slide = setInterval(function () { if (seen && !hover && !document.hidden) { step(1); } }, 5000);
+  if ("IntersectionObserver" in window) { new IntersectionObserver(function (e) { seen = e[e.length - 1].isIntersecting; }, { threshold: .4 }).observe(row); }
+  row.addEventListener("mouseenter", function () { hover = true; });
+  row.addEventListener("mouseleave", function () { hover = false; });
+  ["pointerdown", "wheel", "keydown", "focus"].forEach(function (n) { row.addEventListener(n, stop, { passive: true }); });
+  document.getElementById("q-prev").addEventListener("click", function () { stop(); step(-1); });
+  document.getElementById("q-next").addEventListener("click", function () { stop(); step(1); });
 })();
 </script>
 </body>
