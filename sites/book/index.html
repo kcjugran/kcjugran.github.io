@@ -13,7 +13,7 @@
 <!--
   The ONE button of Karan's funnel (decided 2026-12-21): "Book 1 free session".
   Headline = strength and movement for over-40s and their parents. Flow (Karan, 2026-12-21):
-  name -> who -> goal -> age -> when they could come regularly -> trainer/yoga before -> price (yes/no only) -> ₹79.
+  name -> who -> goal -> age -> when they could come regularly -> trainer/coach before -> price (yes/no only) -> ₹79.
   Plan (3 or 5 days) and video consent are asked in the session, not here (Karan, 2026-12-23). Goal is multi-select and every answer is the 40+ classes (Karan 2026-12-21:
   Ho'oponopono is OFF this page; it gets its own place later).
   "No" to the price ends politely, but still sends a message so Karan has their number.
@@ -179,7 +179,7 @@ h1{font-family:var(--display);font-weight:600;color:var(--ink);font-size:clamp(2
     </section>
 
     <section data-step="before" hidden>
-      <h2 tabindex="-1" id="before-title">Have you worked with a trainer or yoga teacher before?</h2>
+      <h2 tabindex="-1" id="before-title">Have you worked with a trainer or coach before?</h2>
       <button type="button" class="opt" data-say="yes, right now">Yes, right now</button>
       <button type="button" class="opt" data-say="yes, in the past">Yes, in the past</button>
       <button type="button" class="opt" data-say="never">Never</button>
@@ -298,7 +298,7 @@ h1{font-family:var(--display);font-weight:600;color:var(--ink);font-size:clamp(2
 
   function write() {
     var who = name.value.replace(/\s+/g, " ").trim(), hi = who ? "Hi KC, I'm " + who + "." : "Hi KC.";
-    var facts = ["Number: " + phoneDigits(), "For: " + said.who, "Wants help with: " + said.goal, "Age: " + said.age, "Can come regularly: " + said.time, "Trainer or yoga teacher before: " + said.before];
+    var facts = ["Number: " + phoneDigits(), "For: " + said.who, "Wants help with: " + said.goal, "Age: " + said.age, "Can come regularly: " + said.time, "Trainer or coach before: " + said.before];
     var young = said.age === "under 40", noFit = !young && said.price === "no", lines;
     if (young) {
       lines = [hi + " Please tell me when an under-40 batch opens."].concat(facts);
@@ -326,7 +326,7 @@ h1{font-family:var(--display);font-weight:600;color:var(--ink);font-size:clamp(2
     steps.forEach(function (s) { s.hidden = s.dataset.step !== here; });
     back.hidden = trail.length === 1;
     count.textContent = "Step " + (r.indexOf(here) + 1) + " of " + r.length;
-    if (here === "before") { document.getElementById("before-title").textContent = (said.who === "me" ? "Have you" : "Have they") + " worked with a trainer or yoga teacher before?"; }
+    if (here === "before") { document.getElementById("before-title").textContent = (said.who === "me" ? "Have you" : "Have they") + " worked with a trainer or coach before?"; }
     if (here === "send") { write(); }
     if (focus) { box.querySelector('[data-step="' + here + '"] h2').focus({ preventScroll: true }); box.scrollIntoView({ block: "nearest" }); }
   }
