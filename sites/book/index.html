@@ -13,13 +13,13 @@
 <!--
   The ONE button of Karan's funnel (decided 2026-12-21): "Book 1 free session".
   Headline = strength and movement for over-40s and their parents. Flow (Karan, 2026-12-21):
-  who -> the ONE main goal -> age -> when they could come regularly -> price (yes/no only) ->
-  plan -> video consent -> name. Goal is multi-select and every answer is the 40+ classes (Karan 2026-12-21:
+  name -> who -> goal -> age -> when they could come regularly -> trainer/yoga before -> price (yes/no only) -> ₹79.
+  Plan (3 or 5 days) and video consent are asked in the session, not here (Karan, 2026-12-23). Goal is multi-select and every answer is the 40+ classes (Karan 2026-12-21:
   Ho'oponopono is OFF this page; it gets its own place later).
   "No" to the price ends politely, but still sends a message so Karan has their number.
-  Paid route: video -> pay ₹79 booking charge by UPI (data-upi on the card; Karan 2026-12-21:
+  Paid route: price yes -> pay ₹79 booking charge by UPI (data-upi on the card; Karan 2026-12-21:
   "the class itself is free ... a 79 rupee booking charge") -> message says paid, Karan checks his UPI app.
-  Prices are the founding prices; when they change, edit the price and plan steps.
+  Prices are the founding prices; when they change, edit the price step.
 
   Nothing is stored and nothing goes to a server: the answers become the text of a WhatsApp
   message that the person sends themselves. Karan replies to fix a time (his option A).
@@ -178,32 +178,21 @@ h1{font-family:var(--display);font-weight:600;color:var(--ink);font-size:clamp(2
       <button type="button" class="next" id="time-next" disabled>Next</button>
     </section>
 
+    <section data-step="before" hidden>
+      <h2 tabindex="-1" id="before-title">Have you worked with a trainer or yoga teacher before?</h2>
+      <button type="button" class="opt" data-say="yes, right now">Yes, right now</button>
+      <button type="button" class="opt" data-say="yes, in the past">Yes, in the past</button>
+      <button type="button" class="opt" data-say="never">Never</button>
+    </section>
+
     <section data-step="price" hidden>
-      <h2 tabindex="-1">Is this a fit for you?</h2>
+      <h2 tabindex="-1">Does this work for you?</h2>
       <div class="consent">
-        <p><strong>My live batches are ₹6,000 to ₹10,000 a month.</strong></p>
-        <p>Small groups of 5, so I can see you and correct you. Your first session is free either way.</p>
+        <p><strong>This is personal training, shared by five people at most.</strong> You get your own program, and I correct you live.</p>
+        <p style="font-size:1.02rem;color:var(--ink)"><strong>₹6,000 a month for 3 days a week, or ₹10,000 for 5 days.</strong> You decide after your first session.</p>
       </div>
       <button type="button" class="opt" data-say="yes">Yes, that works for me</button>
       <button type="button" class="opt" data-say="no">No, not right now</button>
-    </section>
-
-    <section data-step="plan" hidden>
-      <h2 tabindex="-1">Which plan interests you?</h2>
-      <p class="hint">Founding price for the first members. You decide after your free session.</p>
-      <button type="button" class="opt" data-say="5 days a week (₹10,000 a month)"><span>5 days a week<small>₹10,000 a month</small></span></button>
-      <button type="button" class="opt" data-say="3 days a week (₹6,000 a month)"><span>3 days a week<small>₹6,000 a month</small></span></button>
-      <button type="button" class="opt" data-say="not sure, decide after my session">Not sure yet</button>
-    </section>
-
-    <section data-step="video" hidden>
-      <h2 tabindex="-1">Can I use the video?</h2>
-      <div class="consent">
-        <p><strong>I record free sessions. Can I use your session video to promote my classes online?</strong></p>
-        <p>You'll be on camera while I teach. Tell me honestly.</p>
-      </div>
-      <button type="button" class="opt" data-say="yes">Yes, that's fine</button>
-      <button type="button" class="opt" data-say="no">No, keep it private</button>
     </section>
 
     <section data-step="pay" hidden>
@@ -299,27 +288,26 @@ h1{font-family:var(--display);font-weight:600;color:var(--ink);font-size:clamp(2
 
   // The route depends on the answers: "no" to the price ends politely.
   function route() {
-    var r = ["you", "who", "goal", "age", "time", "price"];
+    var r = ["you", "who", "goal", "age", "time", "before", "price"];
     if (said.price === "no") { return r.concat("send"); }
-    // Under 40: no batch for them yet, so no video question and no ₹79; they go on the register instead.
-    if (said.age === "under 40") { return r.concat("plan", "send"); }
-    return r.concat("plan", "video", "pay", "send");
+    // Under 40: no batch for them yet, so no ₹79; they go on the register instead.
+    if (said.age === "under 40") { return r.concat("send"); }
+    return r.concat("pay", "send");
   }
   function next(here) { var r = route(); return r[r.indexOf(here) + 1]; }
 
   function write() {
     var who = name.value.replace(/\s+/g, " ").trim(), hi = who ? "Hi KC, I'm " + who + "." : "Hi KC.";
-    var facts = ["Number: " + phoneDigits(), "For: " + said.who, "Wants help with: " + said.goal, "Age: " + said.age, "Can come regularly: " + said.time];
+    var facts = ["Number: " + phoneDigits(), "For: " + said.who, "Wants help with: " + said.goal, "Age: " + said.age, "Can come regularly: " + said.time, "Trainer or yoga teacher before: " + said.before];
     var young = said.age === "under 40", noFit = !young && said.price === "no", lines;
     if (young) {
       lines = [hi + " Please tell me when an under-40 batch opens."].concat(facts);
-      if (said.price === "yes") { lines.push("Price range OK: yes", "Plan: " + said.plan); } else { lines.push("Price range OK: no"); }
+      lines.push("Price range OK: " + said.price);
     } else if (noFit) {
       lines = [hi + " Your batches don't fit my budget right now. Please message me if you open another option."].concat(facts);
     } else {
       lines = [hi + (said.who === "me" ? " I'd like to book my free session." : " I'd like to book a free session for someone else.")].concat(facts);
-      lines.push("Price range OK: yes", "Plan: " + said.plan);
-      lines.push("OK to use the video: " + said.video);
+      lines.push("Price range OK: yes");
       lines.push("Booking charge: ₹" + box.dataset.fee + " (check it arrived in PhonePe before confirming)");
     }
     title.textContent = young ? "You're on the list" : noFit ? "Thank you" : "Your message is ready";
@@ -338,6 +326,7 @@ h1{font-family:var(--display);font-weight:600;color:var(--ink);font-size:clamp(2
     steps.forEach(function (s) { s.hidden = s.dataset.step !== here; });
     back.hidden = trail.length === 1;
     count.textContent = "Step " + (r.indexOf(here) + 1) + " of " + r.length;
+    if (here === "before") { document.getElementById("before-title").textContent = (said.who === "me" ? "Have you" : "Have they") + " worked with a trainer or yoga teacher before?"; }
     if (here === "send") { write(); }
     if (focus) { box.querySelector('[data-step="' + here + '"] h2').focus({ preventScroll: true }); box.scrollIntoView({ block: "nearest" }); }
   }
