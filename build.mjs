@@ -14,6 +14,7 @@ import { fileURLToPath } from "node:url";
 import path from "node:path";
 import fs from "node:fs";
 import { execSync } from "node:child_process";
+import { createHash } from "node:crypto";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = __dirname;
@@ -507,6 +508,15 @@ console.log("[build] articles -> /articles/");
 // ---------------------------------------------------------------------------
 console.log("[build] book -> /book/");
 copyDir(path.join(ROOT, "sites", "book"), path.join(DIST, "book"));
+// Only this page's own script may run, and it may talk only to the form service. Injected code is refused by the browser.
+{
+  const file = path.join(DIST, "book", "index.html");
+  const page = fs.readFileSync(file, "utf8").replace(/\r\n/g, "\n");
+  const hashes = [...page.matchAll(/<script>([\s\S]*?)<\/script>/g)].map((m) => `'sha256-${createHash("sha256").update(m[1]).digest("base64")}'`);
+  const csp = `default-src 'none'; script-src ${hashes.join(" ")}; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src https://api.web3forms.com; base-uri 'none'; form-action 'none'`;
+  if (!hashes.length || !page.includes('<meta charset="utf-8">')) { throw new Error("[build] /book/: no script or charset tag found, so the security policy could not be added"); }
+  fs.writeFileSync(file, page.replace('<meta charset="utf-8">', `<meta charset="utf-8">\n<meta http-equiv="Content-Security-Policy" content="${csp}">\n<meta name="referrer" content="strict-origin-when-cross-origin">`));
+}
 
 // ---------------------------------------------------------------------------
 // 8. root-level discovery files: robots.txt, sitemap.xml (index),
@@ -723,6 +733,27 @@ console.log("[build] 404 page -> /404.html");
 </html>
 `;
   writeHtml(path.join(DIST, "404.html"), html);
+}
+
+// ---------------------------------------------------------------------------
+// 9. UPI lock: the only UPI ID allowed anywhere on the site is Karan's. Any other one stops the deploy.
+//    (publisher/site_guard.py on his PC checks the live page too, in case this file itself is changed.)
+// ---------------------------------------------------------------------------
+{
+  const UPI = "kcjugran@ybl", bad = [];
+  let seen = 0;
+  const walk = (dir) => fs.readdirSync(dir, { withFileTypes: true }).forEach((e) => {
+    const f = path.join(dir, e.name);
+    if (e.isDirectory()) { return walk(f); }
+    if (!/\.(html|js|json|svg)$/.test(e.name)) { return; }
+    const t = fs.readFileSync(f, "utf8");
+    const ids = [...t.matchAll(/data-upi="([^"]*)"/g), ...t.matchAll(/[?&]pa=([\w.%-]+(?:@|%40)[\w.-]+)/gi),
+      ...t.matchAll(/\b([\w.-]{2,}@(?:ybl|ibl|axl|ok(?:axis|hdfcbank|icici|sbi)|paytm|pt(?:axis|hdfc|sbi|yes)|upi|apl|yapl|waaxis|wahdfcbank|waicici|wasbi))(?![\w.-])/gi)];
+    ids.forEach((m) => { const id = decodeURIComponent(m[1]); if (id === UPI) { seen++; } else { bad.push(`${id} in ${path.relative(DIST, f)}`); } });
+  });
+  walk(DIST);
+  if (bad.length || !seen) { throw new Error("[build] UPI lock: " + (bad.length ? "unknown UPI ID: " + bad.join(", ") : "Karan's UPI ID is missing")); }
+  console.log("[build] UPI lock ok");
 }
 
 console.log("[build] done -> dist/");

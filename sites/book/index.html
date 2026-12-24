@@ -356,7 +356,7 @@ h1{font-family:var(--display);font-weight:600;color:var(--ink);font-size:clamp(2
   // with + or 00 and another country code is kept whole. Next stays locked until both are there.
   var phone = document.getElementById("phone"), youNext = document.getElementById("you-next"), phoneHelp = document.getElementById("phone-help");
   function phoneDigits() {
-    var raw = phone.value.trim(), d = raw.replace(/\D/g, ""), abroad = /^(\+|00)/.test(raw);
+    var raw = phone.value.trim().replace(/[\u0966-\u096F]/g, function (c) { return c.charCodeAt(0) - 0x966; }), d = raw.replace(/\D/g, ""), abroad = /^(\+|00)/.test(raw);
     if (abroad) { d = d.replace(/^00/, ""); }
     if (/^(91|0|910)[6-9]\d{9}$/.test(d)) { return d.slice(-10); }
     return abroad ? "+" + d : d;
