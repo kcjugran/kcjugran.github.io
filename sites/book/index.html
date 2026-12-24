@@ -21,8 +21,9 @@
   "the class itself is free ... a 79 rupee booking charge") -> message says paid, Karan checks his UPI app.
   Prices are the founding prices; when they change, edit the price step.
 
-  Nothing is stored and nothing goes to a server: the answers become the text of a WhatsApp
-  message that the person sends themselves. Karan replies to fix a time (his option A).
+  Since 2026-12-24 the number is emailed to Karan at step 1, the answers when they reach the ₹79, and the final
+  message on Send (Web3Forms), so nobody who stops halfway is lost. Not asked to pay: under 40, "no" to the price,
+  no early-morning time, and numbers outside India (UPI needs an Indian bank).
   Style = the existing Living Foundations site (sage/cream, Playfair + Inter), not a new one.
 -->
 <style>
@@ -137,7 +138,9 @@ h1{font-family:var(--display);font-weight:600;color:var(--ink);font-size:clamp(2
       <label class="field"><span>Your WhatsApp number</span>
         <input type="tel" id="phone" autocomplete="tel-national" maxlength="24" placeholder="10 digits" enterkeyhint="done" aria-describedby="phone-help"></label>
       <p class="hint" id="phone-help" role="status" hidden>Please check the number. It needs 10 digits, or + and the country code if you live outside India.</p>
+      <input type="text" id="hp" name="botcheck" tabindex="-1" autocomplete="off" hidden>
       <button type="button" class="next" id="you-next" disabled>Next</button>
+      <p class="hint">Next sends this to me, so I can message you on WhatsApp.</p>
     </section>
 
     <section data-step="who" hidden>
@@ -287,37 +290,71 @@ h1{font-family:var(--display);font-weight:600;color:var(--ink);font-size:clamp(2
   var title = document.getElementById("send-title"), hint = document.getElementById("send-hint"), after = document.getElementById("after");
   var said = {}, trail = ["you"], lastText = "";
 
-  // The route depends on the answers: "no" to the price ends politely.
+  // The route depends on the answers: only people who can join now are asked for the ₹79.
+  function abroad() { return phoneDigits().charAt(0) === "+"; }
+  function noMorning() { return !!said.time && said.time.indexOf("early morning") < 0; }
   function route() {
-    var r = ["you", "who", "goal", "age", "time", "before", "price"];
-    if (said.price === "no") { return r.concat("send"); }
-    // Under 40: no batch for them yet, so no ₹79; they go on the register instead.
-    if (said.age === "under 40") { return r.concat("send"); }
+    var r = ["you", "who", "goal", "age"];
+    if (said.age === "under 40") { return r.concat("send"); } // no batch for them yet: straight to the register
+    r = r.concat("time", "before", "price");
+    if (said.price === "no" || noMorning() || abroad()) { return r.concat("send"); }
     return r.concat("pay", "send");
   }
   function next(here) { var r = route(); return r[r.indexOf(here) + 1]; }
+  function facts() {
+    return [["Number", phoneDigits()], ["For", said.who], ["Wants help with", said.goal], ["Age", said.age], ["Can come regularly", said.time],
+      ["Trainer or coach before", said.before]].filter(function (f) { return f[1]; }).map(function (f) { return f[0] + ": " + f[1]; });
+  }
+
+  // Emails Karan through Web3Forms (his address never appears in the page; only the access key does).
+  function post(subject, text) {
+    return fetch("https://api.web3forms.com/submit", {
+      method: "POST", keepalive: true, headers: { "Content-Type": "application/json", "Accept": "application/json" },
+      body: JSON.stringify({ access_key: box.dataset.w3f, subject: subject, from_name: "Booking page", message: text, botcheck: document.getElementById("hp").value })
+    }).then(function (r) { return r.json(); }).then(function (j) { if (!j.success) { throw new Error("not sent"); } });
+  }
+  // Early copies, sent quietly. One that fails goes again at the next step; the last message carries everything anyway.
+  var owed = false;
+  function early(kind, note) {
+    owed = false;
+    post(kind + ": " + cleanName(), [cleanName()].concat(facts(), note).join("\n")).catch(function () { owed = true; });
+  }
+  function cleanName() { return name.value.replace(/\s+/g, " ").trim(); }
+
+  // Paying means leaving for the UPI app, and phones often reload the page after that: keep their place in this tab.
+  var KEY = "book-v1", payAt = 0, finished = false;
+  function keep() { try { sessionStorage.setItem(KEY, JSON.stringify({ name: name.value, phone: phone.value, said: said, trail: trail, payAt: payAt })); } catch (e) {} }
+  // Each step is a history entry, so the phone's own Back button goes one question back instead of leaving the page.
+  function advance(here) {
+    var to = next(here);
+    trail.push(to); keep(); history.pushState({ n: trail.length }, "");
+    if (to === "pay") { early("Reached payment", "They saw the ₹79 step. If ₹79 came in and no final message follows, it is probably theirs."); }
+    else if (owed) { early("New lead", "Still answering the questions."); }
+    show(true);
+  }
 
   function write() {
-    var who = name.value.replace(/\s+/g, " ").trim(), hi = who ? "Hi KC, I'm " + who + "." : "Hi KC.";
-    var facts = ["Number: " + phoneDigits(), "For: " + said.who, "Wants help with: " + said.goal, "Age: " + said.age, "Can come regularly: " + said.time, "Trainer or coach before: " + said.before];
-    var young = said.age === "under 40", noFit = !young && said.price === "no", lines, note = "";
+    var hi = "Hi Karan, I'm " + cleanName() + ".", list = facts();
+    var young = said.age === "under 40", noFit = !young && said.price === "no", noTime = !young && !noFit && noMorning(), lines, note = "";
     if (young) {
-      lines = [hi + " Please tell me when an under-40 batch opens."].concat(facts);
-      lines.push("Price range OK: " + said.price);
+      lines = [hi + " Please tell me when an under-40 batch opens."].concat(list);
     } else if (noFit) {
-      lines = [hi + " Your batches don't fit my budget right now. Please message me if you open another option."].concat(facts);
-    } else {
-      lines = [hi + (said.who === "me" ? " I'd like to book my free session." : " I'd like to book a free session for someone else.")].concat(facts);
+      lines = [hi + " Your batches don't fit my budget right now. Please message me if you open another option."].concat(list);
+    } else if (noTime) {
+      lines = [hi + " Your class times don't suit me right now. Please message me if you open another time."].concat(list);
       lines.push("Price range OK: yes");
-      lines.push("Booking charge: ₹" + box.dataset.fee);
-      note = " (check it arrived in PhonePe before confirming)"; // for Karan: goes in the email, never on the page
+    } else {
+      lines = [hi + (said.who === "me" ? " I'd like to book my free session." : " I'd like to book a free session for someone else.")].concat(list);
+      lines.push("Price range OK: yes");
+      if (abroad()) { note = "\nLives outside India, so the page did not ask for the ₹79."; }
+      else { lines.push("Booking charge: ₹" + box.dataset.fee); note = " (check it arrived in PhonePe before confirming)"; } // for Karan: goes in the email, never on the page
     }
-    title.textContent = young ? "You're on the list" : noFit ? "Thank you" : "Your message is ready";
+    title.textContent = young ? "You're on the list" : noFit || noTime ? "Thank you" : "Your message is ready";
     hint.textContent = young
       ? "My batches right now are for people over 40. Under-40 batches aren't open yet, but I have your details and I'll message you when one starts. Send this so I can reach you."
       : "Thank you for your interest. If I open another option or a timing that suits you, I'll message you. Send this so I can reach you.";
-    hint.hidden = !(young || noFit);
-    after.textContent = (young || noFit) ? "Press send. I'll message you on WhatsApp if something opens up."
+    hint.hidden = !(young || noFit || noTime);
+    after.textContent = (young || noFit || noTime) ? "Press send. I'll message you on WhatsApp if something opens up."
                                          : "Press send. I'll message you on WhatsApp with a time for your free session.";
     var text = lines.join("\n");
     msg.textContent = text;
@@ -340,17 +377,18 @@ h1{font-family:var(--display);font-weight:600;color:var(--ink);font-size:clamp(2
         var step = s.dataset.step;
         said[step] = b.dataset.say;
         [].forEach.call(all, function (o) { o.setAttribute("aria-pressed", String(o === b)); });
-        trail.push(next(step));
-        show(true);
+        advance(step);
       });
     });
   });
   // Going back re-opens that question, so its old answer no longer decides the route or the count.
-  back.addEventListener("click", function () {
-    trail.pop();
-    var here = trail[trail.length - 1];
-    delete said[here];
-    show(true);
+  back.addEventListener("click", function () { history.back(); });
+  window.addEventListener("popstate", function (e) {
+    if (finished) { return; }
+    var n = (e.state && e.state.n) || 1;
+    if (n >= trail.length) { return; }
+    while (trail.length > n) { trail.pop(); delete said[trail[trail.length - 1]]; }
+    keep(); show(true);
   });
   // Step 1: name + a mobile. Indian numbers are kept as 10 digits (a +91 or 0 in front is dropped); a number that starts
   // with + or 00 and another country code is kept whole. Next stays locked until both are there.
@@ -371,7 +409,11 @@ h1{font-family:var(--display);font-weight:600;color:var(--ink);font-size:clamp(2
   phone.addEventListener("blur", function () { phoneHelp.hidden = !phone.value.trim() || phoneOk(); });
   name.addEventListener("keydown", function (e) { if (e.key === "Enter") { phone.focus(); } });
   phone.addEventListener("keydown", function (e) { if (e.key === "Enter" && !youNext.disabled) { youNext.click(); } });
-  youNext.addEventListener("click", function () { if (youNext.disabled) { return; } trail.push(next("you")); show(true); });
+  youNext.addEventListener("click", function () { if (youNext.disabled) { return; }
+    var lead = cleanName() + phoneDigits();
+    if (said.lead !== lead) { said.lead = lead; early("New lead", "Just started. More answers follow if they carry on."); }
+    advance("you");
+  });
   // The UPI ID is one attribute on the card: when the business number's ID arrives, change data-upi and nothing else.
   var upi = box.dataset.upi, fee = box.dataset.fee;
   var q = "pay?pa=" + encodeURIComponent(upi) + "&pn=" + encodeURIComponent("KC") +
@@ -382,12 +424,13 @@ h1{font-family:var(--display);font-weight:600;color:var(--ink);font-size:clamp(2
   // A "Pay" deep link (upi:// or intent://) did nothing on Karan's phone (2026-12-21): UPI apps seem to refuse web links
   // to a personal UPI ID. Copy-and-pay works everywhere. A merchant payment link (Paytm/PhonePe Business) can replace this later.
   var copy = document.getElementById("copy-upi");
-  copy.addEventListener("click", function () {
+  copy.addEventListener("click", copyId);
+  function copyId() {
     var done = function () { copy.textContent = "Copied: " + upi; };
     if (navigator.clipboard && window.isSecureContext) { navigator.clipboard.writeText(upi).then(done, done); return; }
     var t = document.createElement("textarea"); t.value = upi; document.body.appendChild(t); t.select();
     try { document.execCommand("copy"); } catch (e) {} document.body.removeChild(t); done();
-  });
+  }
   // Goal: tick any number; "Something else" needs its line. Next stays locked until the answer is complete.
   var picks = [].slice.call(box.querySelectorAll('[data-step="goal"] [data-pick]')), other = document.getElementById("other"),
       otherBox = document.getElementById("other-box"), otherText = document.getElementById("other-text"),
@@ -409,7 +452,7 @@ h1{font-family:var(--display);font-weight:600;color:var(--ink);font-size:clamp(2
     var got = picks.filter(function (b) { return b.getAttribute("aria-pressed") === "true"; }).map(function (b) { return b.dataset.pick; });
     if (other.getAttribute("aria-pressed") === "true") { got.push("something else: " + otherText.value.replace(/\s+/g, " ").trim()); }
     if (!got.length) { return; }
-    said.goal = got.join(", "); trail.push(next("goal")); show(true);
+    said.goal = got.join(", "); advance("goal");
   });
   // Time: tick any number; batch times are set by demand, so this is availability, not a booking.
   var times = [].slice.call(box.querySelectorAll('[data-step="time"] [data-pick]')), timeNext = document.getElementById("time-next");
@@ -423,19 +466,14 @@ h1{font-family:var(--display);font-weight:600;color:var(--ink);font-size:clamp(2
   timeNext.addEventListener("click", function () {
     var got = timesOn().map(function (b) { return b.dataset.pick; });
     if (!got.length) { return; }
-    said.time = got.join(", "); trail.push(next("time")); show(true);
+    said.time = got.join(", "); advance("time");
   });
-  // Send: Web3Forms emails the lead to Karan's Gmail (his address never appears in the page; only the access key does).
-  // Stopgap until the coaching console takes these leads (planned 2026-12-24).
+  // Send: the full message. Stopgap until the coaching console takes these leads (planned 2026-12-24).
   go.addEventListener("click", function () {
     if (go.disabled) { return; }
     go.disabled = true; go.textContent = "Sending...";
-    fetch("https://api.web3forms.com/submit", {
-      method: "POST", headers: { "Content-Type": "application/json", "Accept": "application/json" },
-      body: JSON.stringify({ access_key: box.dataset.w3f, subject: "New lead: " + name.value.trim() + " (" + said.age + ")",
-        from_name: "Booking page", message: lastText, botcheck: "" })
-    }).then(function (r) { return r.json(); }).then(function (j) {
-      if (!j.success) { throw new Error("not sent"); }
+    post("Final message: " + cleanName() + " (" + said.age + ")", lastText).then(function () {
+      finished = true; back.hidden = true; try { sessionStorage.removeItem(KEY); } catch (e) {}
       title.textContent = "Done. Thank you!"; hint.hidden = true; msg.hidden = true; go.hidden = true;
       after.textContent = "I'll message you on WhatsApp soon.";
     }).catch(function () {
@@ -445,15 +483,28 @@ h1{font-family:var(--display);font-weight:600;color:var(--ink);font-size:clamp(2
   });
   // Continue unlocks 20 s after they tap Pay or Copy (a UPI payment takes about that long). Anyone who waits it out
   // without paying gets nothing: Karan confirms a time only after the ₹79 shows in his UPI app (Karan, 2026-12-21).
-  var paid = document.getElementById("paid"), timer = null;
-  function startLock() {
-    if (timer || !paid.disabled) { return; }
-    // Silent on purpose: no countdown shown, so nobody learns that waiting is enough (Karan, 2026-12-21).
-    timer = setTimeout(function () { timer = null; paid.disabled = false; }, 20000);
+  var paid = document.getElementById("paid");
+  // Silent on purpose: no countdown shown, so nobody learns that waiting is enough (Karan, 2026-12-21).
+  // Measured by the clock, not a timer alone: phones freeze timers while the UPI app is open, which left Continue grey.
+  function unlock() {
+    if (!payAt || !paid.disabled) { return; }
+    var left = payAt + 20000 - Date.now();
+    if (left <= 0) { paid.disabled = false; } else { setTimeout(unlock, left + 50); }
   }
-  document.getElementById("upi").addEventListener("click", startLock);
+  function startLock() { if (!payAt) { payAt = Date.now(); keep(); } unlock(); }
+  document.addEventListener("visibilitychange", unlock); window.addEventListener("pageshow", unlock);
+  // Pay copies the UPI ID as well, so if no app opens they can paste it into one themselves.
+  document.getElementById("upi").addEventListener("click", function () { copyId(); startLock(); });
   document.getElementById("copy-upi").addEventListener("click", startLock);
-  paid.addEventListener("click", function () { if (paid.disabled) { return; } said.pay = "tapped"; trail.push(next("pay")); show(true); });
+  paid.addEventListener("click", function () { if (paid.disabled) { return; } said.pay = "tapped"; advance("pay"); });
+  try {
+    var old = JSON.parse(sessionStorage.getItem(KEY));
+    if (old && old.trail && old.trail.length > 1) { name.value = old.name; phone.value = old.phone; said = old.said; trail = old.trail; payAt = old.payAt; youCheck(); unlock(); }
+  } catch (e) {}
+  if (!history.state || history.state.n !== trail.length) {
+    history.replaceState({ n: 1 }, "");
+    for (var h = 2; h <= trail.length; h++) { history.pushState({ n: h }, ""); }
+  }
   show(false);
   // Testimonials: move on by themselves every 5 s until the reader touches them, then they stay put.
   var row = document.getElementById("quotes"), calm = matchMedia("(prefers-reduced-motion: reduce)").matches, hover = false, seen = false, slide = null;
