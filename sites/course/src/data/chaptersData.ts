@@ -236,7 +236,7 @@ export const chapters: Chapter[] = [
           { type: 'paragraph', text: 'Technique remains the same, except the bar is placed on the meat of the upper back.' },
           { type: 'figure', src: '/assets/images/v1/img023.jpeg', caption: 'Back squat — bar on the upper back, drive through the upper back on ascent' },
           { type: 'list', items: ['Note the tendency to want to lean forward more. To counter this, actively push through the upper back on the ascent.'] },
-          { type: 'figure', src: '/assets/images/v1/plates-heels-toes.jpg', caption: 'Plates under the heels favour the squat; plates under the toes favour the hinge' },
+          { type: 'figure', src: '/assets/images/v1/still-plates.png', caption: 'Plates under the heels favour the squat; plates under the toes favour the hinge' },
           { type: 'paragraph', text: '**What is the use of plates below the toes or heels?**' },
           { type: 'paragraph', text: 'Plates beneath the toes encourage a hip hinge; plates beneath the heels encourage a more upright squat. Neither is better or worse — they are simply different tools for different clients and different goals.' },
         ],
@@ -330,7 +330,7 @@ export const chapters: Chapter[] = [
         title: 'Reverse Cable Deadlift',
         headingLevel: 'h3',
         content: [
-          { type: 'figure', src: '/assets/images/v1/reverse-cable-deadlift.jpg', caption: 'Reverse cable deadlift — back to the machine, bar held along the spine' },
+          { type: 'figure', src: '/assets/images/v1/draw-reverse-cable-deadlift.png', caption: 'Reverse cable deadlift — back to the machine, bar held along the spine' },
           { type: 'list', items: ['While facing opposite to the machine, hold onto a cable bar set at a high position.', 'Hinge while maintaining a stack. After a few reps you will find the need to automatically brace.'] },
         ],
       },
@@ -706,7 +706,7 @@ export const chapters: Chapter[] = [
         title: 'Reverse Crunches',
         headingLevel: 'h3',
         content: [
-          { type: 'figure', src: '/assets/images/v1/reverse-crunch.jpg', caption: 'Reverse crunch — hips curl off the floor. Shown with a cable for extra load.' },
+          { type: 'figure', src: '/assets/images/v1/draw-reverse-crunch.png', caption: 'Reverse crunch — the knees come over, then the hips curl off the floor' },
           { type: 'list', items: ['Lying on the back, hold a sturdy object behind you.', 'Bend your knees and pull them towards (but slightly over) your head. This is the start position.', 'Slowly start bringing the hips down, letting the spine come down one vertebra at a time until the tailbone touches, then immediately drive the knees back up.'] },
           { type: 'paragraph', text: 'Most standard crunches only flex the upper spine, leaving the lower abdominal region — the part clients most often ask about — comparatively undertrained. **Working the movement bottom-up, one vertebra at a time, is what specifically targets that lower segment.**' },
         ],
@@ -809,7 +809,7 @@ export const chapters: Chapter[] = [
         title: 'Spider Curl',
         headingLevel: 'h3',
         content: [
-          { type: 'figure', src: '/assets/images/v1/spider-curl.jpg', caption: 'Spider curl — chest on the bench, upper arms hanging straight down' },
+          { type: 'figure', src: '/assets/images/v1/draw-spider-curl.png', caption: 'Spider curl — chest on the bench, upper arms hanging straight down' },
           { type: 'paragraph', text: '*Lying face-down removes the ability to swing the body or use momentum from the hips*, which is why this variation is often the most humbling for clients who think they know their curl weight from standing versions — expect to use noticeably lighter dumbbells here than in a standing curl.' },
           { type: 'list', items: ['Curl the dumbbell while lying stomach-down on a 45–60° incline bench.'] },
         ],
@@ -1336,7 +1336,6 @@ export const chapters: Chapter[] = [
         title: 'Athletes vs. General Population',
         headingLevel: 'h3',
         content: [
-          { type: 'figure', src: '/assets/images/v1/athletes.jpg', caption: 'Athletes build their day around training — most clients cannot' },
           { type: 'paragraph', text: 'Would this same approach work for a housewife with a one-year-old child, or a busy CEO who shifted three meetings to make time for training? The answer is no. ==More stress = less potential recovery = less intense workout required.==' },
           { type: 'list', items: ['Recovery = Diet + Movement + Sleep + Relationships + Environment.', 'The last thing a sleep-deprived professional needs is a high-intensity session. *Many people want workouts to feel manageable some days — read the client, not just the programme.*'] },
         ],
@@ -1354,7 +1353,6 @@ export const chapters: Chapter[] = [
         title: 'Children and Adolescents',
         headingLevel: 'h3',
         content: [
-          { type: 'figure', src: '/assets/images/v1/youth-training.jpg', caption: 'Youth training — safety first, skill development over heavy loading' },
           { type: 'list', items: ['Kids below 8 are better off just left to play with guidance.', '==Kids below 16 should not lift loads below 6RM as their bones are still growing.==', 'Kids over 16 can do most of what adults can, though being cautious with very heavy loads.'] },
         ],
       },
@@ -1362,7 +1360,6 @@ export const chapters: Chapter[] = [
         title: 'Older Adults',
         headingLevel: 'h3',
         content: [
-          { type: 'figure', src: '/assets/images/v1/older-adults.jpg', caption: 'Training older adults — same principles, reduced intensity and volume' },
           { type: 'paragraph', text: 'The training of adults and elderly is — contrary to popular belief — also essentially the same as for any other population. The adjustments are:' },
           { type: 'list', items: ['Reduce intensity (how heavy they lift).', 'Reduce volume (total reps done).', 'Reduce frequency (how many times per week they train hard).'] },
           { type: 'paragraph', text: 'Slow tempo training and isometrics are very useful here as they build strength with minimal injury risk.' },
@@ -1747,7 +1744,6 @@ export const chapters: Chapter[] = [
         title: 'Group Training',
         headingLevel: 'h2',
         content: [
-          { type: 'figure', src: '/assets/images/v1/group-training.jpg', caption: 'Group training — elevated energy and natural accountability through competition' },
           { type: 'paragraph', text: 'Advantages:' },
           { type: 'list', items: ['People give their best and try to out-compete each other. The environment creates effort that is nearly impossible to replicate individually.', 'A group creates accountability — knowing your friends are waiting makes you more consistent.', 'The rate of referral can become very high as you handle more people simultaneously.'] },
           { type: 'paragraph', text: 'Disadvantages:' },
