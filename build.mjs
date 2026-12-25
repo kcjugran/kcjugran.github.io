@@ -145,8 +145,13 @@ console.log("[build] brand hub -> /");
   let html = readText(path.join(hubDir, "index.html"));
   html = injectNav(html, null); // no single "current" section on the hub
   html = html.replace(/<\/head>/i, '  <meta name="referrer" content="strict-origin-when-cross-origin">\n</head>');
-  html = replaceAll(html, 'href="/styles.css"', `href="/styles.css?v=${BUILD_V}"`);
+  // Same rule as /book/: only this page's own scripts may run, and it loads nothing from outside.
+  html = html.replace(/\r\n/g, "\n");
+  const hashes = [...html.matchAll(/<script>([\s\S]*?)<\/script>/g)].map((m) => `'sha256-${createHash("sha256").update(m[1]).digest("base64")}'`);
+  if (!hashes.length || !html.includes('<meta charset="UTF-8">')) { throw new Error("[build] /: no script or charset tag found, so the security policy could not be added"); }
+  html = html.replace('<meta charset="UTF-8">', `<meta charset="UTF-8">\n<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src ${hashes.join(" ")}; style-src 'unsafe-inline'; font-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">`);
   writeHtml(path.join(DIST, "index.html"), html);
+  copyDir(path.join(hubDir, "home"), path.join(DIST, "home"));
   copyFile(path.join(hubDir, "styles.css"), path.join(DIST, "styles.css"));
   // Branded OG share card, served from the dist root so the same absolute
   // https://kcjugran.github.io/og-card.png URL works from every section.
