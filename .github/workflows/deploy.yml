@@ -34,6 +34,10 @@ jobs:
       - name: Install course dependencies
         run: npm ci --prefix sites/course
 
+      # Bodyguard: a poisoned or critically broken package stops the deploy; the old site stays up.
+      - name: Check course packages
+        run: npm audit --audit-level=critical --prefix sites/course
+
       - name: Build course (base /course/)
         run: npm run build:megasite --prefix sites/course
         env:
@@ -45,6 +49,10 @@ jobs:
       # sites/articles/_site/ into dist/articles/.
       - name: Install articles dependencies
         run: npm ci
+        working-directory: sites/articles
+
+      - name: Check articles packages
+        run: npm audit --audit-level=critical
         working-directory: sites/articles
 
       - name: Build articles (11ty)

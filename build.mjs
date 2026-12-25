@@ -800,4 +800,33 @@ console.log("[build] 404 page -> /404.html");
   console.log(`[build] content policy on ${done} pages`);
 }
 
+// ---------------------------------------------------------------------------
+// 11. Bodyguard: the last look before anything goes online. Any finding stops the deploy and the old site stays up.
+//     (Karan 2026-12-25. Posts have the same guard in Living Foundations/publisher/bodyguard.py.)
+// ---------------------------------------------------------------------------
+// The form scripts run inside Google, so visitors never need them.
+for (const f of ["apps-script.gs", "prospects-apps-script.gs"]) { fs.rmSync(path.join(DIST, "coaching-assets", "js", f), { force: true }); }
+{
+  const SECRET = /sb_secret_\w{8,}|\b[sr]k_live_\w{8,}|\bsk-(?:or-|ant-|proj-)[\w-]{16,}|\bgsk_\w{30,}|\bxkeysib-\w{16,}|\bgh[pousr]_\w{30,}|\bgithub_pat_\w{20,}|\bAKIA[0-9A-Z]{16}\b|\bAIza[\w-]{35}|-----BEGIN [A-Z ]*PRIVATE KEY/;
+  const PRIVATE = /zoom\.us\/(?:j|my|s|w)\/|[A-Z]:\\(?:Users|Softwarew|Temp)\\/;
+  const OUTSIDE = /<(?:script|iframe|object|embed)\b[^>]*?\b(?:src|data)=["'](?:https?:)?\/\/(?!(?:www\.)?(?:youtube|youtube-nocookie)\.com\/)([^/"']+)/gi;
+  const found = [];
+  const walk = (dir) => fs.readdirSync(dir, { withFileTypes: true }).forEach((e) => {
+    const f = path.join(dir, e.name), rel = path.relative(DIST, f);
+    if (/^\.(?!nojekyll|well-known)/.test(e.name) || /\.(env|pem|key|sql|bak|map|gs|log|sqlite|db)$/i.test(e.name)) { found.push(`${rel}: a file that should not be public`); return; }
+    if (e.isDirectory()) { return walk(f); }
+    if (!/\.(html|js|mjs|css|json|svg|txt|xml|webmanifest)$/i.test(e.name)) { return; }
+    const t = fs.readFileSync(f, "utf8");
+    if (SECRET.test(t)) { found.push(`${rel}: a secret key`); }
+    if (PRIVATE.test(t)) { found.push(`${rel}: a private meeting link or a path from the PC`); }
+    if (e.name.endsWith(".html")) {
+      if (!t.includes('http-equiv="Content-Security-Policy"')) { found.push(`${rel}: no content policy`); }
+      for (const m of t.matchAll(OUTSIDE)) { found.push(`${rel}: runs outside code from ${m[1]}`); }
+    }
+  });
+  walk(DIST);
+  if (found.length) { throw new Error("[build] bodyguard stopped this deploy:\n  " + found.slice(0, 20).join("\n  ")); }
+  console.log("[build] bodyguard ok");
+}
+
 console.log("[build] done -> dist/");
