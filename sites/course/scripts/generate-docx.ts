@@ -132,7 +132,7 @@ function figureToParagraphs(block: ContentBlock): Paragraph[] {
       new Paragraph({
         alignment: AlignmentType.CENTER,
         spacing: { after: 200 },
-        children: [new TextRun({ text: block.caption, italics: true, size: 18, color: '5C5C5C' })],
+        children: [new TextRun({ text: block.caption.replace(/\*\*|==|\*/g, ''), italics: true, size: 18, color: '5C5C5C' })],
       })
     );
   }

@@ -210,7 +210,7 @@ export default function InteractiveAssessments() {
   const scenarios = [
     {
       id: 1,
-      title: "The Obese Client and Cake",
+      title: "The Evening Cake",
       client: "Sarah, an obese client, confesses she eats a large slice of chocolate cake every single evening. She feels extremely guilty but cannot seem to stop.",
       question: "As a foundations-oriented, supportive coach, how do you respond?",
       options: [
@@ -295,7 +295,7 @@ export default function InteractiveAssessments() {
         {
           id: 'A',
           text: "Let him continue since he says it feels fine — pain is the only real indicator of a problem.",
-          feedback: "Incorrect. A rounded spine under load is a mechanical fault regardless of momentary comfort — injury risk compounds silently before pain ever shows up.",
+          feedback: "Incorrect. A rounded back is not automatically dangerous, but a new lifter who cannot hold the stack under a heavy load has gone past what they control. Reduce the load, then rebuild the hinge from Chapter 3.",
           isCorrect: false,
         },
         {
@@ -1114,7 +1114,7 @@ export default function InteractiveAssessments() {
                               className="mt-1 accent-[#4A5D4E] rounded-sm w-3.5 h-3.5"
                             />
                             <span className="text-xs text-[#2C2C2C]">
-                              <strong>Spinal Stack Check:</strong> I maintained solid vertical stack without chin flare or excessive anterior tilt.
+                              <strong>Spinal Stack Check:</strong> I maintained solid vertical stack without rib flare or excessive anterior tilt.
                             </span>
                           </label>
                           <label className="flex items-start gap-2 cursor-pointer select-none">
@@ -1230,7 +1230,7 @@ export default function InteractiveAssessments() {
                 <div>
                   <h3 className="text-xl font-serif italic text-[#1A1A1A] tracking-tight mb-2">Hydration Engine</h3>
                   <p className="text-xs text-[#5C5C5C] leading-relaxed">
-                    Calculate your exact daily water intake needs as per Chapter 6 formula:
+                    Calculate your exact daily water intake needs as per Chapter 7 formula:
                     <code className="block mt-2 px-2.5 py-1.5 bg-[#F2EFE9] border border-[#E5E1DA] rounded-sm text-xs text-stone-800 font-mono">
                       Water (L) = (0.033 × Weight kg) + (Exercise hrs × 0.7) + (Sun hrs × 0.7)
                     </code>
@@ -1316,7 +1316,7 @@ export default function InteractiveAssessments() {
                   <div className="flex items-start gap-3">
                     <CheckCircle2 className="w-4 h-4 text-[#4A5D4E] shrink-0 mt-0.5" />
                     <div className="text-xs text-[#2C2C2C]">
-                      <span className="font-bold block text-stone-900">Cellular Osmolarity</span>
+                      <span className="font-bold block text-stone-900">Fluid Balance</span>
                       Base rate requires <strong>{baseWater.toFixed(2)}L</strong> just for static physiological homeostasis.
                     </div>
                   </div>
@@ -1346,7 +1346,7 @@ export default function InteractiveAssessments() {
                       <ShieldAlert className="w-4 h-4 text-[#4A5D4E] shrink-0 mt-0.5" />
                       <div className="text-xs text-[#2C2C2C]">
                         <span className="font-bold block text-[#4A5D4E]">Cellular Hydration Rule</span>
-                        Add <strong>{saltPinch} pinches</strong> of pink Himalayan or sea salt (approx. 1 pinch per litre) to prevent hyponatremia and ensure rapid absorption.
+                        Add <strong>{saltPinch} pinches</strong> of pink Himalayan or sea salt (approx. 1 pinch per litre) on days of heavy sweating. Skip this if you have high blood pressure, heart, or kidney problems, unless your doctor agrees.
                       </div>
                     </div>
                   )}
@@ -1637,6 +1637,7 @@ export default function InteractiveAssessments() {
                       <button
                         key={option.id}
                         onClick={() => handleSelectOption(option.id)}
+                        disabled={selectedOption !== null}
                         className={`w-full p-4 rounded-sm border text-left transition-all text-xs flex items-start gap-3 ${
                           isSelected
                             ? 'border-[#4A5D4E] bg-white text-stone-950 ring-1 ring-[#4A5D4E]'
@@ -1653,6 +1654,20 @@ export default function InteractiveAssessments() {
                     );
                   })}
                 </div>
+
+                {/* Feedback on the chosen answer */}
+                {selectedOption !== null && (() => {
+                  const chosen = scenarios[currentScenarioIdx].options.find(o => o.id === selectedOption);
+                  if (!chosen) return null;
+                  return (
+                    <p
+                      role="status"
+                      className={`p-4 rounded-sm border text-sm leading-relaxed text-stone-800 ${chosen.isCorrect ? 'border-emerald-400 bg-emerald-50' : 'border-red-300 bg-red-50'}`}
+                    >
+                      {chosen.feedback}
+                    </p>
+                  );
+                })()}
 
                 {/* Next Button */}
                 <div className="flex justify-end pt-4">
@@ -1681,9 +1696,9 @@ export default function InteractiveAssessments() {
 
                 <div className="max-w-md mx-auto text-xs text-[#5C5C5C] space-y-3 bg-white p-6 rounded-sm border border-[#E5E1DA] text-left">
                   <span className="font-bold text-stone-800 block text-sm font-serif italic">Key Coaching Takeaways:</span>
-                  <p className="flex gap-2"><span className="text-[#4A5D4E] font-bold">•</span><span>**Autonomy & Expectations**: Let clients feel empowered rather than commanded.</span></p>
-                  <p className="flex gap-2"><span className="text-[#4A5D4E] font-bold">•</span><span>**The External Cue Superiority**: Always anchor client focus on moving the environment, not locking up joints.</span></p>
-                  <p className="flex gap-2"><span className="text-[#4A5D4E] font-bold">•</span><span>**Safety in Groups**: Choose exercises that adapt instantly, avoiding high-skill spinal loads for crowded populations.</span></p>
+                  <p className="flex gap-2"><span className="text-[#4A5D4E] font-bold">•</span><span><strong>Autonomy & Expectations</strong>: Let clients feel empowered rather than commanded.</span></p>
+                  <p className="flex gap-2"><span className="text-[#4A5D4E] font-bold">•</span><span><strong>External Cues First</strong>: Always anchor client focus on moving the environment, not locking up joints.</span></p>
+                  <p className="flex gap-2"><span className="text-[#4A5D4E] font-bold">•</span><span><strong>Safety in Groups</strong>: Choose exercises that adapt instantly, avoiding high-skill spinal loads for crowded populations.</span></p>
                 </div>
 
                 <button

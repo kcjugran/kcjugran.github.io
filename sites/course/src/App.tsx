@@ -38,6 +38,7 @@ import { getChapterQuiz } from './data/quizData';
 import InteractiveAssessments from './components/InteractiveAssessments';
 import ChapterQuiz, { getChapterQuizResult } from './components/ChapterQuiz';
 import FigureVideoButton, { type StudyResource } from './components/FigureVideoButton';
+import MovingFigure from './components/MovingFigure';
 import {
   BookOpen,
   BookOpenCheck,
@@ -58,6 +59,9 @@ import {
 // out to Chek's own writing rather than a generic fitness video.
 
 const CHANNEL_VIDEO_MATCHES: { keywords: string[]; url: string; title: string }[] = [
+  { keywords: ['cat-cow', 'eyes fixed on one spot', 'only the pelvis moves', 'stick test', 'dumbbell held behind', 'the back rounds and the hips'], url: 'https://www.youtube.com/watch?v=I9k2dcoUFJU', title: "Don't Exercise Before Learning This" },
+  { keywords: ['leaning calf raise'], url: 'https://www.youtube.com/watch?v=QdDy9Atx-Yw', title: 'Calf raises' },
+  { keywords: ['push-up — body in full stack'], url: 'https://www.youtube.com/watch?v=-V6AZFFO7VY', title: 'Push-ups' },
   { keywords: ['plank'], url: 'https://www.youtube.com/watch?v=bOolYOIvugk', title: 'How To Do The Perfect Plank' },
   { keywords: ['lunge variation', '5 unique lunge'], url: 'https://www.youtube.com/watch?v=DZGJ1Kcxjic', title: '5 Unique Lunge Variations' },
   { keywords: ['static hold'], url: 'https://www.youtube.com/watch?v=PyCdvzlQ67I', title: '5 Static Holds Before Running' },
@@ -85,7 +89,6 @@ const OTHER_CREATOR_VIDEO_MATCHES: { keywords: string[]; url: string }[] = [
   { keywords: ['front squat'], url: 'https://www.youtube.com/watch?v=tCS4p5lS5rk' },
   { keywords: ['back squat'], url: 'https://www.youtube.com/watch?v=CWl0apMgshk' },
   { keywords: ['butt wink'], url: 'https://www.youtube.com/watch?v=Ftbxu_9gCQw' },
-  { keywords: ['cat-cow', 'cat cow'], url: 'https://www.youtube.com/watch?v=xyNwxiuERXc' },
   { keywords: ['stock-deadlift'], url: 'https://www.youtube.com/watch?v=VL5Ab0T07e4' },
   { keywords: ['romanian deadlift', 'rdl'], url: 'https://www.youtube.com/watch?v=2SHsk9AzdjA' },
   { keywords: ['farmer carr'], url: 'https://www.youtube.com/watch?v=lLAw6fUccKA' },
@@ -139,9 +142,9 @@ const ARTICLE_MATCHES: { keywords: string[]; url: string }[] = [
 
 // Paul Chek's own material for the 1-2-3-4 Framework chapter, keyed by section topic.
 const CHEK_RESOURCES: { keywords: string[]; url: string }[] = [
-  { keywords: ['love', 'life aim', 'purpose'], url: 'https://chekinstitute.com/blog/the-fastest-way-to-health-part-2-dr-happiness/' },
-  { keywords: ['forces', 'yin and yang', 'yin', 'yang'], url: 'https://chekinstitute.com/blog/working-with-yin-to-balance-yang-for-daily-energy/' },
-  { keywords: ['choices'], url: 'https://www.paulcheksblog.com/the-fastest-way-to-health-part-1/' },
+  { keywords: ['love', 'life aim', 'purpose'], url: 'https://chekinstitute.com/online-courses/the-last-4-doctors-youll-ever-need/' },
+  { keywords: ['forces', 'yin and yang', 'yin', 'yang'], url: 'https://chekinstitute.com/online-courses/the-last-4-doctors-youll-ever-need/' },
+  { keywords: ['choices'], url: 'https://chekinstitute.com/online-courses/the-last-4-doctors-youll-ever-need/' },
   { keywords: ['four doctors', 'doctors'], url: 'https://chekinstitute.com/paul-chek/' },
 ];
 
@@ -188,6 +191,10 @@ function getStudyResource(matchText: string, displayTerm: string, chapterId: str
 // Content data uses this instead of raw markdown so it renders as real bold/italic/mark
 // elements rather than literal asterisks.
 const INLINE_MARKUP = /\*\*(.+?)\*\*|\*(.+?)\*|==(.+?)==/g;
+
+const MOVING_FIGURE = /\/draw-(?!progressive-overload)[a-z-]+\.png$/;
+
+const plainText = (text: string) => text.replace(/\*\*|==|\*/g, '');
 
 function formatText(text: string, keyPrefix: string): ReactNode[] {
   const nodes: ReactNode[] = [];
@@ -339,7 +346,7 @@ export default function App() {
     <div id="app" className="min-h-screen bg-[#F9F8F6] flex flex-col font-sans select-text antialiased">
       {/* HEADER BANNER */}
       <header id="main-header" className="bg-white border-b border-[#E5E1DA] sticky top-0 z-40 shadow-xs">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3">
           <div className="flex items-center gap-3">
             <button 
               id="sidebar-toggle-btn"
@@ -355,8 +362,8 @@ export default function App() {
                 className="w-9 h-9 object-contain shrink-0"
               />
               <div>
-                <span className="text-sm font-serif italic text-[#1A1A1A] tracking-tight block leading-tight">Living Foundations</span>
-                <span className="text-[10px] font-bold text-[#8C8578] uppercase tracking-widest block font-mono">Press Manual</span>
+                <span className="text-sm font-serif italic text-[#1A1A1A] tracking-tight block leading-tight whitespace-nowrap">Living Foundations</span>
+                <span className="text-[10px] font-bold text-[#8C8578] uppercase tracking-widest block font-mono whitespace-nowrap">Press Manual</span>
               </div>
             </div>
           </div>
@@ -390,12 +397,12 @@ export default function App() {
           {/* CROSS-SECTION LINKS + GLOBAL KEYWORD SEARCH */}
           <div className="flex items-center gap-4">
             {/* Plain anchors on purpose — these leave the SPA, not client-side routes. */}
-            <nav className="hidden md:flex items-center gap-3 text-[11px] font-medium text-[#8C8578]">
+            <nav className="hidden xl:flex items-center gap-3 text-[11px] font-medium text-[#8C8578]">
               <a href="/coaching/" className="hover:text-[#4A5D4E] transition-colors whitespace-nowrap">Personal Coaching</a>
               <a href="/articles/" className="hover:text-[#4A5D4E] transition-colors whitespace-nowrap">Articles</a>
               <a href="/clarity/" className="hover:text-[#4A5D4E] transition-colors whitespace-nowrap">Clarity</a>
             </nav>
-          <div className="relative w-44 sm:w-64">
+          <div className="relative w-28 sm:w-40 xl:w-56">
             <div className="relative">
               <input
                 type="text"
@@ -718,14 +725,22 @@ export default function App() {
                           return (
                             <figure key={bIdx} className={`w-full mb-4 sm:float-right sm:clear-right sm:ml-6 ${block.small ? 'sm:w-[170px]' : 'sm:w-[260px]'}`}>
                               <div className="rounded overflow-hidden border border-stone-200/80 bg-stone-100 shadow-xs">
-                                <img
-                                  src={withBase(block.src ?? '')}
-                                  alt={block.caption || ''}
-                                  className="w-full h-auto object-contain"
-                                  loading="lazy"
-                                />
+                                {MOVING_FIGURE.test(block.src ?? '') ? (
+                                  <MovingFigure
+                                    still={withBase(block.src ?? '')}
+                                    loop={withBase((block.src ?? '').replace('.png', '.webp'))}
+                                    alt={plainText(block.caption || section.title)}
+                                  />
+                                ) : (
+                                  <img
+                                    src={withBase(block.src ?? '')}
+                                    alt={plainText(block.caption || section.title)}
+                                    className="w-full h-auto object-contain"
+                                    loading="lazy"
+                                  />
+                                )}
                                 {block.caption && (
-                                  <figcaption className="p-2 bg-white text-center border-t border-stone-100 text-[9px] font-mono tracking-wide text-stone-500 leading-snug">
+                                  <figcaption className="p-2 bg-white text-center border-t border-stone-100 text-[11px] font-mono tracking-wide text-stone-500 leading-snug">
                                     {formatText(block.caption, `cap-${bIdx}`)}
                                   </figcaption>
                                 )}
@@ -755,7 +770,7 @@ export default function App() {
               </div>
 
               {/* Navigation footer within book */}
-              <footer id="chapter-navigation" className="flex justify-between items-center pt-8 border-t border-[#E5E1DA] gap-3">
+              <footer id="chapter-navigation" className="flex flex-wrap justify-between items-center pt-8 border-t border-[#E5E1DA] gap-3">
                 {/* Previous Button */}
                 {chapters.findIndex(c => c.id === selectedChapterId) > 0 ? (
                   <button
