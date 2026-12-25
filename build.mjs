@@ -761,4 +761,43 @@ console.log("[build] 404 page -> /404.html");
   console.log("[build] UPI lock ok");
 }
 
+// ---------------------------------------------------------------------------
+// 10. Content policy on every page: the browser runs only the scripts that were in the page at build time, and pages may
+//     talk only to the services listed here. New embed, form service or CDN -> add its address below or it will be blocked.
+// ---------------------------------------------------------------------------
+{
+  const CONNECT = {
+    articles: ["https://rvkgmugkhkmtbrwetphm.supabase.co"],
+    apply: ["https://script.google.com", "https://script.googleusercontent.com"],
+    clarity: ["https://api.groq.com"],
+  };
+  const sha = (t) => `'sha256-${createHash("sha256").update(t).digest("base64")}'`;
+  const decode = (t) => t.replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&amp;/g, "&");
+  let done = 0;
+  const walk = (dir) => fs.readdirSync(dir, { withFileTypes: true }).forEach((e) => {
+    const f = path.join(dir, e.name);
+    if (e.isDirectory()) { return walk(f); }
+    if (!e.name.endsWith(".html")) { return; }
+    const page = fs.readFileSync(f, "utf8").replace(/\r\n/g, "\n");
+    if (page.includes('http-equiv="Content-Security-Policy"')) { done++; return; }
+    if (!/<head[^>]*>/i.test(page)) { throw new Error("[build] content policy: no <head> in " + path.relative(DIST, f)); }
+    const inline = [...page.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)].filter((m) => !/\bsrc=|application\/(ld\+)?json/i.test(m[1])).map((m) => sha(m[2]));
+    const handlers = [...page.replace(/<script\b[\s\S]*?<\/script>/gi, "").matchAll(/\son[a-z]+="([^"]*)"/gi)].map((m) => sha(decode(m[1])));
+    const scripts = ["'self'", ...new Set(inline), ...(handlers.length ? ["'unsafe-hashes'", ...new Set(handlers)] : [])];
+    const section = path.relative(DIST, f).split(path.sep)[0];
+    const csp = [
+      "default-src 'self'", `script-src ${scripts.join(" ")}`, "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
+      "font-src 'self' data: https://fonts.gstatic.com", "img-src 'self' data: blob: https://i.ytimg.com",
+      "frame-src https://www.youtube.com https://www.youtube-nocookie.com", `connect-src ${["'self'", ...(CONNECT[section] || [])].join(" ")}`,
+      "object-src 'none'", "base-uri 'self'", "form-action 'self'", "upgrade-insecure-requests",
+    ].join("; ");
+    const tag = `<meta http-equiv="Content-Security-Policy" content="${csp}">` + (/name="referrer"/i.test(page) ? "" : '\n<meta name="referrer" content="strict-origin-when-cross-origin">');
+    const at = /<meta charset=[^>]*>/i.test(page) ? /<meta charset=[^>]*>/i : /<head[^>]*>/i;
+    fs.writeFileSync(f, page.replace(at, (m) => `${m}\n${tag}`), "utf8");
+    done++;
+  });
+  walk(DIST);
+  console.log(`[build] content policy on ${done} pages`);
+}
+
 console.log("[build] done -> dist/");

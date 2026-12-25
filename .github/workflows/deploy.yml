@@ -24,7 +24,7 @@ jobs:
       - name: Setup Node
         uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
         with:
-          node-version: 20
+          node-version: 24
 
       # Course (React/Vite) is a separate toolchain from build.mjs itself, so
       # it's built as its own step here. build.mjs then just copies
